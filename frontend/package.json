@@ -1,0 +1,25 @@
+{
+  "name": "campus-delivery-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:unit": "node --test tests/api.test.mjs"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "element-plus": "^2.10.0",
+    "@element-plus/icons-vue": "^2.3.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "engines": { "node": ">=22.12.0" }
+}
