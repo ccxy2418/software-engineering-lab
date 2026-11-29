@@ -1,6 +1,6 @@
 # 校园外卖后端 v0.1
 
-基于根目录 [需求基线](../requirements.md) 和 [实验二报告](../实验二报告.md) 的第一版可运行实现。核心使用 C++17；HTTP 使用 cpp-httplib，JSON 使用 nlohmann/json，数据保存在 SQLite。此版本面向 Windows 本机课程演示，默认仅监听 `127.0.0.1`。现已配套 [Vue 网页前端](../frontend/README.md)，可以使用 `--static frontend/dist` 同源托管构建后的页面。
+基于 [需求基线](../实验1_241840098_陈昕宇/requirements.md) 和 [实验二报告](../实验2_241840098_陈昕宇/实验报告.md) 的第一版可运行实现。核心使用 C++17；HTTP 使用 cpp-httplib，JSON 使用 nlohmann/json，数据保存在 SQLite。此版本面向 Windows 本机课程演示，默认仅监听 `127.0.0.1`。现已配套 [Vue 网页前端](../frontend/README.md)，可以使用 `--static frontend/dist` 同源托管构建后的页面。
 
 这是一版业务原型，不代表 36 条需求已经全部通过验收。已实现功能、暂定规则和未完成范围见本文末尾。
 
