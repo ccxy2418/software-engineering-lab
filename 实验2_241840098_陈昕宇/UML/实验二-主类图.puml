@@ -1,0 +1,70 @@
+@startuml
+title 校园外卖点餐与外卖柜代送系统 · 主类图
+skinparam classAttributeIconSize 0
+hide empty members
+package "账号与资格" {
+  class "用户账号" as UserAccount {
+    - id : UserId
+    - roles : Set<Role>
+  }
+  class "配送资格" as DeliveryQualification {
+    - status : QualificationStatus
+    - reviewedAt : TimePoint
+    + isActive() : bool
+  }
+  UserAccount "1" -- "0..1" DeliveryQualification : 持有
+  DeliveryQualification "0..*" --> "0..1" UserAccount : 审核管理员
+}
+package "点餐与发单" {
+  class "店铺" as Store {
+    - id : StoreId
+  }
+  class "普通订单" as Order {
+    - id : OrderId
+    - status : OrderStatus
+    + isReadyForPickup() : bool
+  }
+  class "订单明细" as OrderItem {
+    - itemNameSnapshot : string
+    - unitPriceCents : int64_t
+    - quantity : int
+  }
+  class "柜代送单" as Errand {
+    - id : ErrandId
+    - lockerPoint : string
+    - publishedAt : optional<TimePoint>
+  }
+  Order "0..*" --> "1" Store : 所属店铺
+  Order "1" *-- "1..*" OrderItem : 成交明细
+}
+package "共用配送" {
+  class "配送任务" as DeliveryTask {
+    - id : DeliveryId
+    - status : DeliveryStatus
+  }
+  class "配送服务" as DeliveryService {
+    + listAvailable(courierId)
+    + claim(courierId, deliveryId)
+    + confirmPickup(courierId, deliveryId)
+    + markDelivered(courierId, deliveryId)
+    + confirmReceipt(customerId, deliveryId)
+  }
+  DeliveryService ..> DeliveryTask : 查询与推进
+}
+Order "0..*" --> "1" UserAccount : 下单人
+Errand "0..*" --> "1" UserAccount : 发布者
+DeliveryTask "0..*" --> "0..1" UserAccount : 当前承接人
+Order "0..1" -- "0..1" DeliveryTask : 商家接单后建立
+Errand "0..1" -- "0..1" DeliveryTask : 付款发布时建立
+DeliveryService ..> DeliveryQualification : 抢单时校验
+note right of UserAccount
+  同一账号可拥有多个角色。
+  顾客通过资格审核后可兼任配送员。
+  管理员角色由平台单独授予。
+end note
+note bottom of DeliveryTask
+  每条配送任务恰好有一个来源：
+  普通订单或柜代送单。
+  两类业务共用此处的配送进度。
+end note
+@enduml
