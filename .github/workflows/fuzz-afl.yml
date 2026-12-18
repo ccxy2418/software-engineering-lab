@@ -2,6 +2,8 @@ name: AFL++ Fuzzing Campaign (Lab 4 Scheme B)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ lab4-afl-fuzz ]
 
 jobs:
   afl-fuzz:
@@ -55,6 +57,7 @@ jobs:
           for f in fuzz_work/out/default/crashes/id:*; do
             [ -e "$f" ] || continue
             echo "--- Crash sample: $f ---"
+            echo "BASE64: $(base64 -w 0 "$f")"
             xxd "$f" | head -n 6
             echo "[Pre-fix exit check]"
             set +e
