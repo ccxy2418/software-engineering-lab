@@ -1,0 +1,9 @@
+{
+    "1": {
+        "CWE": "CWE-190",
+        "name": "ArithmeticOverflowOnOrderTotalMul",
+        "File": "analyze/ESBMC/baseline_model.c",
+        "Line": "131",
+        "At": "int64_t amount = delivery_fee + price * qty; /* models backend/src/service.cpp:385 without DB CHECK constraints */"
+    }
+}

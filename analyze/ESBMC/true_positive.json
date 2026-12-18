@@ -1,0 +1,30 @@
+{
+    "1": {
+        "CWE": "CWE-401",
+        "name": "MemoryLeakInDbConstructor",
+        "File": "analyze/ESBMC/baseline_model.c",
+        "Line": "46",
+        "At": "if (!pragma_ok) { return; } /* models backend/src/db.cpp:20 */"
+    },
+    "2": {
+        "CWE": "CWE-415",
+        "name": "DoubleFreeInScratchBuffer",
+        "File": "analyze/ESBMC/injected_model.c",
+        "Line": "42",
+        "At": "free(tmp); /* models backend/src/db.cpp:182 */"
+    },
+    "3": {
+        "CWE": "CWE-476",
+        "name": "NullPointerDereferenceInOrderSummary",
+        "File": "analyze/ESBMC/injected_model.c",
+        "Line": "54",
+        "At": "return *noteLenPtr; /* models backend/src/service.cpp:773 */"
+    },
+    "4": {
+        "CWE": "CWE-125",
+        "name": "ArrayBoundsViolatedInClassifyFeeTier",
+        "File": "analyze/ESBMC/injected_model.c",
+        "Line": "64",
+        "At": "return tiers[tierIndex]; /* models backend/src/service.cpp:782 */"
+    }
+}

@@ -1,0 +1,1303 @@
+        -:    0:Source:src/order_ops.cpp
+        -:    0:Graph:build/order_ops.gcno
+        -:    0:Data:build/order_ops.gcda
+        -:    0:Runs:3
+        -:    1:#include "order_ops.hpp"
+        -:    2:#include "validator.hpp"
+        -:    3:
+        -:    4:namespace campus {
+function _ZN6campus3oneERNS_2DbERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSA_S7_bxydSaNSC_14adl_serializerESA_IhSaIhEEvEESaISI_EE called 191 returned 100% blocks executed 59%
+      191:    5:Json one(Db &db, const std::string &sql, const Params &params) {
+      191:    6:    auto rows = db.query(sql, params);
+call    0 returned 191
+branch  1 taken 191 (fallthrough)
+branch  2 taken 0 (throw)
+      573:    7:    require(!rows.empty(), 404, "NOT_FOUND", "Resource not found");
+call    0 returned 191
+branch  1 taken 191 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 191
+branch  4 taken 191 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 191
+call    7 returned 191
+branch  8 taken 191 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 191
+call   11 returned 191
+call   12 never executed
+call   13 never executed
+      382:    8:    return rows[0];
+call    0 returned 191
+branch  1 taken 191 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 191
+branch  4 taken 191 (fallthrough)
+branch  5 taken 0 (throw)
+      191:    9:}
+call    0 returned 191
+call    1 never executed
+        -:   10:
+function _ZN6campus5adminERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEE called 12 returned 92% blocks executed 100%
+       12:   11:void admin(const Json &user) {
+       37:   12:    require(user["admin"] == 1, 403, "FORBIDDEN", "Administrator required");
+call    0 returned 12
+branch  1 taken 12 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 12
+branch  4 taken 12 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 12
+branch  7 taken 12 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 12
+call   10 returned 12
+branch 11 taken 11 (fallthrough)
+branch 12 taken 1 (throw)
+call   13 returned 11
+call   14 returned 11
+call   15 returned 1
+call   16 returned 1
+       11:   13:}
+        -:   14:
+function _ZN6campus8terminalERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEE called 22 returned 100% blocks executed 100%
+       22:   15:bool terminal(const Json &b) {
+       22:   16:    return b["state"] == "completed" || b["state"] == "cancelled";
+call    0 returned 22
+call    1 returned 22
+branch  2 taken 22 (fallthrough)
+branch  3 taken 0
+call    4 returned 22
+call    5 returned 22
+branch  6 taken 1 (fallthrough)
+branch  7 taken 21
+        -:   17:}
+        -:   18:
+function _ZN6campus5auditERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEESI_RKSC_SK_x called 159 returned 100% blocks executed 50%
+      159:   19:void audit(Db &db, const Json &user, const Json &businessId, const std::string &action,
+        -:   20:           const std::string &result, long long now) {
+     1431:   21:    db.exec("INSERT INTO logs(user_id,business_id,action,result,created_at) VALUES(?,?,?,?,?)",
+call    0 returned 159
+branch  1 taken 159 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 159
+branch  4 taken 159 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 159
+branch  7 taken 159 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 159
+call   10 returned 159
+branch 11 taken 795 (fallthrough)
+branch 12 taken 159
+call   13 returned 795
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+        -:   22:            {user, businessId, action, result, now});
+      318:   23:}
+call    0 returned 159
+branch  1 taken 159 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 159
+branch  4 taken 159 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 159
+branch  7 taken 159 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 159
+branch 10 taken 159 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 159
+branch 13 never executed (fallthrough)
+branch 14 never executed
+branch 15 never executed (fallthrough)
+branch 16 never executed
+call   17 never executed
+        -:   24:
+function _ZN6campus8businessB5cxx11ERNS_2DbEx called 123 returned 100% blocks executed 48%
+      123:   25:Json business(Db &db, long long id) {
+      615:   26:    return one(db, "SELECT * FROM businesses WHERE id=?", {id});
+call    0 returned 123
+branch  1 taken 123 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 123
+branch  4 taken 123 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 123
+branch  7 taken 123 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 123
+call   10 returned 123
+branch 11 taken 123 (fallthrough)
+branch 12 taken 123
+call   13 returned 123
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+      123:   27:}
+call    0 returned 123
+branch  1 never executed (fallthrough)
+branch  2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+        -:   28:
+function _ZN6campus4taskB5cxx11ERNS_2DbEx called 21 returned 100% blocks executed 48%
+       21:   29:Json task(Db &db, long long id) {
+      105:   30:    return one(db, "SELECT * FROM tasks WHERE business_id=?", {id});
+call    0 returned 21
+branch  1 taken 21 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 21
+branch  4 taken 21 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 21
+branch  7 taken 21 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 21
+call   10 returned 21
+branch 11 taken 21 (fallthrough)
+branch 12 taken 21
+call   13 returned 21
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       21:   31:}
+call    0 returned 21
+branch  1 never executed (fallthrough)
+branch  2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+        -:   32:
+function _ZN6campus5ownerERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEESG_ called 12 returned 100% blocks executed 59%
+       12:   33:void owner(const Json &user, const Json &b) {
+       36:   34:    require(user["id"] == b["owner_id"], 403, "FORBIDDEN", "Business owner required");
+call    0 returned 12
+branch  1 taken 12 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 12
+branch  4 taken 12 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 12
+branch  7 taken 12 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 12
+branch 10 taken 12 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 12
+call   13 returned 12
+branch 14 taken 12 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 12
+call   17 returned 12
+call   18 never executed
+call   19 never executed
+       12:   35:}
+        -:   36:
+function _ZN6campus8merchantERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEESI_ called 7 returned 100% blocks executed 51%
+        7:   37:void merchant(Db &db, const Json &user, const Json &b) {
+       21:   38:    require(!b["store_id"].is_null(), 409, "WRONG_BUSINESS", "Ordinary order required");
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 7
+branch  7 taken 7 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 7
+call   10 returned 7
+branch 11 taken 7 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 7
+call   14 returned 7
+call   15 never executed
+call   16 never executed
+       35:   39:    auto store = one(db, "SELECT * FROM stores WHERE id=?", {b["store_id"]});
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 7
+branch  7 taken 7 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 7
+call   10 returned 7
+branch 11 taken 7 (fallthrough)
+branch 12 taken 7
+call   13 returned 7
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+      21*:   40:    require(user["merchant"] == 1 && store["owner_id"] == user["id"], 403, "FORBIDDEN",
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 7
+branch  7 taken 7 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 7
+branch 10 taken 7 (fallthrough)
+branch 11 taken 0
+call   12 returned 7
+branch 13 taken 7 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 7
+branch 16 taken 7 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 7
+branch 19 taken 7 (fallthrough)
+branch 20 taken 0
+call   21 returned 7
+branch 22 taken 7 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 7
+call   25 returned 7
+call   26 never executed
+call   27 never executed
+        -:   41:            "Store owner required");
+       14:   42:}
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 7
+branch  7 never executed (fallthrough)
+branch  8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 never executed
+        -:   43:
+function _ZN6campus7courierERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEESG_ called 7 returned 86% blocks executed 79%
+        7:   44:void courier(const Json &user, const Json &t) {
+       28:   45:    require(t["courier_id"] == user["id"], 403, "FORBIDDEN", "Current courier required");
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 7
+branch  7 taken 7 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 7
+branch 10 taken 7 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 7
+call   13 returned 7
+branch 14 taken 6 (fallthrough)
+branch 15 taken 1 (throw)
+call   16 returned 6
+call   17 returned 6
+call   18 returned 1
+call   19 returned 1
+call   20 returned 0
+       18:   46:    require(user["qualification"] == "active", 403, "QUALIFICATION_INACTIVE",
+call    0 returned 6
+branch  1 taken 6 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 6
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 6
+branch  7 taken 6 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 6
+call   10 returned 6
+branch 11 taken 6 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 6
+call   14 returned 6
+call   15 never executed
+call   16 never executed
+        -:   47:            "Courier qualification inactive; contact administrator");
+        6:   48:}
+        -:   49:
+function _ZN6campus4viewB5cxx11ERNS_2DbEx called 60 returned 100% blocks executed 47%
+       60:   50:Json view(Db &db, long long id) {
+       60:   51:    Json b = business(db, id);
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+       60:   52:    b["items"] =
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+      360:   53:        db.query("SELECT dish_id,name,price,quantity FROM order_items WHERE business_id=?", {id});
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 60
+branch  4 taken 60 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 60
+branch  7 taken 60 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 60
+call   10 returned 60
+call   11 returned 60
+call   12 returned 60
+branch 13 taken 60 (fallthrough)
+branch 14 taken 60
+call   15 returned 60
+call   16 never executed
+call   17 never executed
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed
+call   21 never executed
+      300:   54:    auto tasks = db.query("SELECT * FROM tasks WHERE business_id=?", {id});
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 60
+branch  4 taken 60 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 60
+branch  7 taken 60 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 60
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 60
+call   13 returned 60
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       60:   55:    b["task"] = tasks.empty() ? Json(nullptr) : tasks[0];
+call    0 returned 60
+branch  1 taken 16 (fallthrough)
+branch  2 taken 44
+call    3 returned 16
+call    4 returned 44
+branch  5 taken 44 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 44
+branch  8 taken 44 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 60
+call   14 returned 60
+call   15 never executed
+      300:   56:    auto payments = db.query("SELECT * FROM payments WHERE business_id=?", {id});
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 60
+branch  4 taken 60 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 60
+branch  7 taken 60 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 60
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 60
+call   13 returned 60
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       60:   57:    b["payment"] = payments.empty() ? Json(nullptr) : payments[0];
+call    0 returned 60
+branch  1 taken 11 (fallthrough)
+branch  2 taken 49
+call    3 returned 11
+call    4 returned 49
+branch  5 taken 49 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 49
+branch  8 taken 49 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 60
+call   14 returned 60
+call   15 never executed
+      300:   58:    auto refunds = db.query("SELECT * FROM refunds WHERE business_id=?", {id});
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 60
+branch  4 taken 60 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 60
+branch  7 taken 60 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 60
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 60
+call   13 returned 60
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       60:   59:    b["refund"] = refunds.empty() ? Json(nullptr) : refunds[0];
+call    0 returned 60
+branch  1 taken 52 (fallthrough)
+branch  2 taken 8
+call    3 returned 52
+call    4 returned 8
+branch  5 taken 8 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 8
+branch  8 taken 8 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 60
+call   14 returned 60
+call   15 never executed
+      300:   60:    auto settlements = db.query("SELECT * FROM settlements WHERE business_id=?", {id});
+call    0 returned 60
+branch  1 taken 60 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 60
+branch  4 taken 60 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 60
+branch  7 taken 60 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 60
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 60
+call   13 returned 60
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       60:   61:    b["settlement"] = settlements.empty() ? Json(nullptr) : settlements[0];
+call    0 returned 60
+branch  1 taken 56 (fallthrough)
+branch  2 taken 4
+call    3 returned 56
+call    4 returned 4
+branch  5 taken 4 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 4
+branch  8 taken 4 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 60
+branch 11 taken 60 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 60
+call   14 returned 60
+call   15 never executed
+       60:   62:    return b;
+      360:   63:}
+call    0 returned 60
+call    1 returned 60
+call    2 returned 60
+call    3 returned 60
+call    4 returned 60
+call    5 returned 60
+call    6 returned 60
+call    7 returned 60
+call    8 returned 60
+branch  9 never executed (fallthrough)
+branch 10 never executed
+branch 11 never executed (fallthrough)
+branch 12 never executed
+call   13 never executed
+branch 14 never executed (fallthrough)
+branch 15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed
+branch 21 never executed (fallthrough)
+branch 22 never executed
+call   23 never executed
+branch 24 never executed (fallthrough)
+branch 25 never executed
+branch 26 never executed (fallthrough)
+branch 27 never executed
+call   28 never executed
+branch 29 never executed (fallthrough)
+branch 30 never executed
+branch 31 never executed (fallthrough)
+branch 32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+call   37 never executed
+call   38 never executed
+        -:   64:
+function _ZN6campus7canViewERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEESI_ called 10 returned 90% blocks executed 67%
+       10:   65:void canView(Db &db, const Json &user, const Json &b) {
+       10:   66:    if (user["admin"] == 1 || user["id"] == b["owner_id"])
+call    0 returned 10
+call    1 returned 10
+branch  2 taken 10 (fallthrough)
+branch  3 taken 0
+call    4 returned 10
+call    5 returned 10
+call    6 returned 10
+branch  7 taken 9 (fallthrough)
+branch  8 taken 1
+branch  9 taken 9 (fallthrough)
+branch 10 taken 1
+        9:   67:        return;
+       2*:   68:    if (!b["store_id"].is_null() &&
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0
+        8:   69:        !db.query("SELECT id FROM stores WHERE id=? AND owner_id=?", {b["store_id"], user["id"]})
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+branch  9 taken 0 (fallthrough)
+branch 10 taken 1
+branch 11 taken 1 (fallthrough)
+branch 12 taken 0
+call   13 returned 1
+branch 14 taken 1 (fallthrough)
+branch 15 taken 0
+call   16 returned 1
+branch 17 taken 1 (fallthrough)
+branch 18 taken 0
+branch 19 taken 1 (fallthrough)
+branch 20 taken 0
+call   21 returned 1
+branch 22 taken 1 (fallthrough)
+branch 23 taken 0
+branch 24 taken 1 (fallthrough)
+branch 25 taken 0
+branch 26 taken 2 (fallthrough)
+branch 27 taken 1
+call   28 returned 2
+branch 29 taken 0 (fallthrough)
+branch 30 taken 1
+branch 31 never executed (fallthrough)
+branch 32 never executed
+call   33 never executed
+branch 34 never executed (fallthrough)
+branch 35 never executed
+call   36 never executed
+branch 37 never executed (fallthrough)
+branch 38 never executed
+branch 39 never executed (fallthrough)
+branch 40 never executed
+call   41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+branch 44 never executed (fallthrough)
+branch 45 never executed
+branch 46 never executed (fallthrough)
+branch 47 never executed
+call   48 never executed
+        1:   70:             .empty())
+call    0 returned 1
+    #####:   71:        return;
+      13*:   72:    require(!db.query("SELECT id FROM tasks WHERE business_id=? AND courier_id=?",
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1
+branch 10 taken 1 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1
+branch 13 taken 1 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1
+branch 16 taken 0 (fallthrough)
+branch 17 taken 1 (throw)
+call   18 never executed
+call   19 never executed
+call   20 never executed
+branch 21 never executed (fallthrough)
+branch 22 never executed
+call   23 never executed
+call   24 never executed
+call   25 never executed
+call   26 returned 1
+call   27 returned 1
+call   28 returned 1
+branch 29 taken 2 (fallthrough)
+branch 30 taken 1
+call   31 returned 2
+call   32 returned 1
+call   33 returned 1
+        4:   73:                      {b["id"], user["id"]})
+        1:   74:                 .empty(),
+call    0 returned 1
+        -:   75:            403, "FORBIDDEN", "Resource outside account scope");
+        3:   76:}
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1
+branch 10 taken 1 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1
+branch 13 taken 1 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1
+branch 16 taken 1 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 1
+branch 19 taken 1 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 1
+branch 22 taken 1 (fallthrough)
+branch 23 taken 0 (throw)
+branch 24 never executed (fallthrough)
+branch 25 never executed
+branch 26 never executed (fallthrough)
+branch 27 never executed
+branch 28 never executed (fallthrough)
+branch 29 never executed
+call   30 never executed
+branch 31 taken 1 (fallthrough)
+branch 32 taken 0
+branch 33 taken 0 (fallthrough)
+branch 34 taken 1
+call   35 never executed
+        -:   77:
+function _ZN6campus6refundERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEERKSC_xb called 9 returned 100% blocks executed 48%
+        9:   78:void refund(Db &db, const Json &b, const std::string &reason, long long now, bool fail) {
+       45:   79:    if (db.query("SELECT business_id FROM payments WHERE business_id=?", {b["id"]}).empty())
+call    0 returned 9
+branch  1 taken 9 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 9
+branch  4 taken 9 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 9
+branch  7 taken 9 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 9
+branch 13 taken 9 (fallthrough)
+branch 14 taken 9
+call   15 returned 9
+branch 16 taken 4 (fallthrough)
+branch 17 taken 5
+call   18 never executed
+call   19 never executed
+branch 20 never executed (fallthrough)
+branch 21 never executed
+call   22 never executed
+call   23 never executed
+        4:   80:        return;
+       40:   81:    require(db.query("SELECT business_id FROM settlements WHERE business_id=?", {b["id"]}).empty(),
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5
+branch  4 taken 5 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5
+branch  7 taken 5 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 5
+branch 10 taken 5 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 5
+branch 13 taken 5 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 5
+call   16 returned 5
+branch 17 taken 5 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 5
+call   20 returned 5
+call   21 returned 5
+branch 22 taken 5 (fallthrough)
+branch 23 taken 5
+call   24 returned 5
+call   25 returned 5
+call   26 returned 5
+call   27 never executed
+call   28 never executed
+call   29 never executed
+branch 30 never executed (fallthrough)
+branch 31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+        -:   82:            409, "ALREADY_SETTLED", "Settlement excludes refund");
+       45:   83:    db.exec(
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5
+branch  4 taken 5 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5
+branch  7 taken 5 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 5
+call   10 returned 5
+branch 11 taken 25 (fallthrough)
+branch 12 taken 5
+call   13 returned 25
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+        -:   84:        "INSERT OR IGNORE INTO refunds(business_id,amount,state,reason,updated_at) VALUES(?,?,?,?,?)",
+       10:   85:        {b["id"], b["amount"], fail ? "failed" : "refunded", reason, now});
+       24:   86:}
+call    0 returned 9
+branch  1 taken 9 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 9
+branch  4 taken 9 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5
+branch  7 taken 5 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 5
+branch 10 taken 5 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 5
+branch 13 taken 5 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 5
+branch 16 taken 5 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 5
+branch 19 taken 5 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 5
+branch 22 taken 5 (fallthrough)
+branch 23 taken 0 (throw)
+branch 24 taken 1 (fallthrough)
+branch 25 taken 4
+call   26 returned 5
+branch 27 taken 5 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 5
+branch 30 taken 5 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 5
+branch 33 never executed (fallthrough)
+branch 34 never executed
+branch 35 never executed (fallthrough)
+branch 36 never executed
+call   37 never executed
+branch 38 never executed (fallthrough)
+branch 39 never executed
+branch 40 never executed (fallthrough)
+branch 41 never executed
+call   42 never executed
+branch 43 never executed (fallthrough)
+branch 44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+call   47 never executed
+        -:   87:
+function _ZN6campus6settleERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEEx called 3 returned 67% blocks executed 67%
+        6:   88:void settle(Db &db, const Json &b, long long now) {
+       27:   89:    require(db.query("SELECT business_id FROM refunds WHERE business_id=?", {b["id"]}).empty(), 409,
+call    0 returned 3
+branch  1 taken 3 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 3
+branch  4 taken 3 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 3
+branch  7 taken 3 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 3
+branch 10 taken 3 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 3
+branch 13 taken 3 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 3
+call   16 returned 3
+branch 17 taken 2 (fallthrough)
+branch 18 taken 1 (throw)
+call   19 returned 2
+call   20 returned 2
+call   21 returned 2
+branch 22 taken 2 (fallthrough)
+branch 23 taken 2
+call   24 returned 2
+call   25 returned 2
+call   26 returned 2
+call   27 returned 1
+call   28 returned 1
+call   29 returned 1
+branch 30 taken 1 (fallthrough)
+branch 31 taken 1
+call   32 returned 1
+call   33 returned 1
+call   34 returned 1
+        -:   90:            "REFUND_EXISTS", "Refund decision excludes settlement");
+        2:   91:    auto t = task(db, b["id"]);
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+        6:   92:    require(!t["courier_id"].is_null(), 409, "NO_COURIER", "No courier to settle with");
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+call   10 returned 2
+branch 11 taken 2 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 2
+call   14 returned 2
+call   15 never executed
+call   16 never executed
+       10:   93:    one(db, "SELECT business_id FROM payments WHERE business_id=?", {b["id"]});
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+call   10 returned 2
+call   11 returned 2
+branch 12 taken 2 (fallthrough)
+branch 13 taken 2
+call   14 returned 2
+call   15 never executed
+call   16 never executed
+branch 17 never executed (fallthrough)
+branch 18 never executed
+call   19 never executed
+       16:   94:    db.exec(
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+branch  4 taken 2 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+call   10 returned 2
+branch 11 taken 8 (fallthrough)
+branch 12 taken 2
+call   13 returned 8
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+        -:   95:        "INSERT OR IGNORE INTO settlements(business_id,courier_id,amount,created_at) VALUES(?,?,?,?)",
+       12:   96:        {b["id"], t["courier_id"], b["amount"], now});
+       10:   97:}
+call    0 returned 3
+branch  1 taken 3 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 3
+branch  4 taken 3 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2
+branch  7 taken 2 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2
+branch 10 taken 2 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 2
+branch 13 taken 2 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 2
+branch 16 taken 2 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 2
+branch 19 taken 2 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 2
+branch 22 taken 2 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 2
+branch 25 taken 2 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 2
+branch 28 taken 2 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 2
+call   31 returned 2
+branch 32 taken 1 (fallthrough)
+branch 33 taken 0
+branch 34 taken 0 (fallthrough)
+branch 35 taken 1
+call   36 never executed
+branch 37 never executed (fallthrough)
+branch 38 never executed
+branch 39 never executed (fallthrough)
+branch 40 never executed
+call   41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+branch 44 never executed (fallthrough)
+branch 45 never executed
+call   46 never executed
+call   47 never executed
+        -:   98:
+function _ZN6campus6cancelERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEERKSC_xbb called 10 returned 100% blocks executed 49%
+       10:   99:void cancel(Db &db, const Json &b, const std::string &reason, long long now, bool fail,
+        -:  100:            bool doRefund) {
+       30:  101:    require(!terminal(b), 409, "INVALID_STATE", "Business already terminal");
+call    0 returned 10
+branch  1 taken 10 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 10
+branch  4 taken 10 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 10
+branch  7 taken 10 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 10
+branch 10 taken 10 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 10
+call   13 returned 10
+call   14 never executed
+call   15 never executed
+call   16 never executed
+       10:  102:    if (b["kind"] == "order" && b["made"] == 0 && b["stock_restored"] == 0) {
+call    0 returned 10
+call    1 returned 10
+branch  2 taken 8 (fallthrough)
+branch  3 taken 2
+call    4 returned 8
+call    5 returned 8
+branch  6 taken 6 (fallthrough)
+branch  7 taken 2
+call    8 returned 6
+call    9 returned 6
+branch 10 taken 6 (fallthrough)
+branch 11 taken 0
+branch 12 taken 6 (fallthrough)
+branch 13 taken 4
+        6:  103:        for (const auto &item :
+       42:  104:             db.query("SELECT dish_id,quantity FROM order_items WHERE business_id=?", {b["id"]})) {
+call    0 returned 6
+branch  1 taken 6 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 6
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 6
+branch  7 taken 6 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 6
+call   10 returned 6
+branch 11 taken 6 (fallthrough)
+branch 12 taken 6
+call   13 returned 6
+call   14 returned 6
+call   15 returned 6
+call   16 returned 6
+branch 17 taken 6 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 12
+branch 20 taken 12 (fallthrough)
+branch 21 taken 0 (throw)
+branch 22 taken 6
+branch 23 taken 6 (fallthrough)
+call   24 never executed
+call   25 never executed
+branch 26 never executed (fallthrough)
+branch 27 never executed
+call   28 never executed
+        -:  105:            // Stock includes reservations when merchants edit it; restored stock cannot exceed 1000.
+       36:  106:            db.exec("UPDATE dishes SET stock=stock+? WHERE id=?",
+call    0 returned 6
+branch  1 taken 6 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 6
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 6
+branch  7 taken 6 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 6
+call   10 returned 6
+branch 11 taken 12 (fallthrough)
+branch 12 taken 6
+call   13 returned 12
+call   14 returned 6
+branch 15 taken 6 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 never executed
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed
+call   21 never executed
+       24:  107:                    {item["quantity"], item["dish_id"]});
+        6:  108:        }
+call    0 returned 6
+call    1 never executed
+       30:  109:        db.exec("UPDATE businesses SET stock_restored=1 WHERE id=?", {b["id"]});
+call    0 returned 6
+branch  1 taken 6 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 6
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 6
+branch  7 taken 6 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 6
+call   10 returned 6
+branch 11 taken 6 (fallthrough)
+branch 12 taken 6
+call   13 returned 6
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+call   19 never executed
+        -:  110:    }
+       60:  111:    db.exec("UPDATE businesses SET state='cancelled',cancel_pending=0,cancel_reason=? WHERE id=?",
+call    0 returned 10
+branch  1 taken 10 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 10
+branch  4 taken 10 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 10
+branch  7 taken 10 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 10
+call   10 returned 10
+branch 11 taken 20 (fallthrough)
+branch 12 taken 10
+call   13 returned 20
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+call   19 never executed
+       20:  112:            {reason, b["id"]});
+       50:  113:    db.exec("UPDATE tasks SET state='cancelled' WHERE business_id=?", {b["id"]});
+call    0 returned 10
+branch  1 taken 10 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 10
+branch  4 taken 10 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 10
+branch  7 taken 10 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 10
+call   10 returned 10
+branch 11 taken 10 (fallthrough)
+branch 12 taken 10
+call   13 returned 10
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+       10:  114:    if (doRefund)
+branch  0 taken 9 (fallthrough)
+branch  1 taken 1
+        9:  115:        refund(db, b, reason, now, fail);
+call    0 returned 9
+       48:  116:}
+call    0 returned 6
+branch  1 taken 6 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 6
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 6
+branch  7 taken 6 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 6
+branch 10 taken 6 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 6
+branch 13 taken 6 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 6
+branch 16 taken 6 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 6
+branch 19 taken 6 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 6
+branch 22 taken 6 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 10
+branch 25 taken 10 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 10
+branch 28 taken 10 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 10
+branch 31 taken 10 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 10
+branch 34 taken 10 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 10
+branch 37 taken 10 (fallthrough)
+branch 38 taken 0 (throw)
+branch 39 never executed (fallthrough)
+branch 40 never executed
+branch 41 never executed (fallthrough)
+branch 42 never executed
+call   43 never executed
+branch 44 never executed (fallthrough)
+branch 45 never executed
+branch 46 never executed (fallthrough)
+branch 47 never executed
+call   48 never executed
+branch 49 never executed (fallthrough)
+branch 50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed
+call   53 never executed
+branch 54 never executed (fallthrough)
+branch 55 never executed
+branch 56 never executed (fallthrough)
+branch 57 never executed
+call   58 never executed
+branch 59 never executed (fallthrough)
+branch 60 never executed
+branch 61 never executed (fallthrough)
+branch 62 never executed
+call   63 never executed
+        -:  117:
+function _ZN6campus15validateAddressERNS_2DbERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS3_14adl_serializerES6_IhSaIhEEvEE called 20 returned 95% blocks executed 85%
+       20:  118:void validateAddress(Db &db, const Json &body) {
+       40:  119:    auto id = integer(body, "area_id", 1, 1000000000);
+call    0 returned 20
+branch  1 taken 20 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 20
+branch  4 taken 20 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 20
+call    7 never executed
+      182:  120:    require(!db.query("SELECT id FROM areas WHERE id=? AND active=1", {id}).empty(), 400,
+call    0 returned 20
+branch  1 taken 20 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 20
+branch  4 taken 20 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 20
+branch  7 taken 20 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 20
+branch 10 taken 20 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 20
+branch 13 taken 20 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 20
+call   16 returned 20
+branch 17 taken 19 (fallthrough)
+branch 18 taken 1 (throw)
+call   19 returned 19
+call   20 returned 19
+call   21 returned 19
+branch 22 taken 19 (fallthrough)
+branch 23 taken 19
+call   24 returned 19
+call   25 returned 19
+call   26 returned 19
+call   27 returned 1
+call   28 returned 1
+call   29 returned 1
+branch 30 taken 1 (fallthrough)
+branch 31 taken 1
+call   32 returned 1
+call   33 returned 1
+call   34 returned 1
+        -:  121:            "OUTSIDE_DELIVERY_AREA", "Delivery area unavailable");
+       19:  122:    stringField(body, "address");
+call    0 returned 19
+branch  1 taken 19 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 19
+branch  4 taken 19 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 19
+call    7 returned 19
+call    8 never executed
+       40:  123:}
+call    0 returned 20
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0
+branch  3 taken 0 (fallthrough)
+branch  4 taken 1
+call    5 never executed
+        -:  124:} // namespace campus

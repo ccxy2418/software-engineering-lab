@@ -1,0 +1,73 @@
+name: AFL++ Fuzzing Campaign (Lab 4 Scheme B)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  afl-fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install AFL++ and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y afl++ clang libssl-dev
+
+      - name: Build AFL++ instrumented fuzz target (Pre-fix baseline + ASan)
+        env:
+          AFL_USE_ASAN: 1
+        run: |
+          mkdir -p fuzz_work/out
+          gcc -O2 -c backend/vendor/sqlite-amalgamation-3490100/sqlite3.c -o fuzz_work/sqlite3.o
+          afl-clang-fast++ -std=c++17 -O1 -g -DFUZZ_PREFIX_BASELINE \
+            -Ibackend/src -Ibackend/vendor -Ibackend/vendor/sqlite-amalgamation-3490100 \
+            test/fuzz/fuzz_route_and_quote.cpp backend/src/validator.cpp backend/src/db.cpp \
+            backend/src/crypto.cpp fuzz_work/sqlite3.o \
+            -lcrypto -lpthread -ldl -o fuzz_work/fuzz_prefix
+
+      - name: Run AFL++ fuzzing (45 seconds)
+        env:
+          AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES: 1
+          AFL_SKIP_CPUFREQ: 1
+          AFL_NO_UI: 1
+          ASAN_OPTIONS: "abort_on_error=1:symbolize=0:detect_leaks=0"
+        run: |
+          timeout 45s afl-fuzz -i test/fuzz/seeds -o fuzz_work/out -m none -- ./fuzz_work/fuzz_prefix || true
+          echo "=== FUZZER STATS ==="
+          cat fuzz_work/out/default/fuzzer_stats || true
+          echo "=== CRASHES ==="
+          ls -la fuzz_work/out/default/crashes || true
+
+      - name: Reproduce crashes on pre-fix vs fixed target
+        run: |
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined -DFUZZ_PREFIX_BASELINE \
+            -Ibackend/src -Ibackend/vendor -Ibackend/vendor/sqlite-amalgamation-3490100 \
+            test/fuzz/fuzz_route_and_quote.cpp backend/src/validator.cpp backend/src/db.cpp \
+            backend/src/crypto.cpp fuzz_work/sqlite3.o \
+            -lcrypto -lpthread -ldl -o fuzz_work/repro_prefix
+          g++ -std=c++17 -O1 -g -fsanitize=address,undefined \
+            -Ibackend/src -Ibackend/vendor -Ibackend/vendor/sqlite-amalgamation-3490100 \
+            test/fuzz/fuzz_route_and_quote.cpp backend/src/validator.cpp backend/src/db.cpp \
+            backend/src/crypto.cpp fuzz_work/sqlite3.o \
+            -lcrypto -lpthread -ldl -o fuzz_work/repro_fixed
+          for f in fuzz_work/out/default/crashes/id:*; do
+            [ -e "$f" ] || continue
+            echo "--- Crash sample: $f ---"
+            xxd "$f" | head -n 6
+            echo "[Pre-fix exit check]"
+            set +e
+            ./fuzz_work/repro_prefix < "$f"
+            echo "Pre-fix exit code: $?"
+            echo "[Fixed exit check]"
+            ./fuzz_work/repro_fixed < "$f"
+            echo "Fixed exit code: $?"
+            set -e
+          done
+
+      - name: Upload AFL++ artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: afl-fuzz-results
+          path: fuzz_work/out/default/

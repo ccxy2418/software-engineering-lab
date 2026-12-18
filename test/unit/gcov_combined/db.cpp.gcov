@@ -1,0 +1,653 @@
+        -:    0:Source:src/db.cpp
+        -:    0:Graph:build/db.gcno
+        -:    0:Data:build/db.gcda
+        -:    0:Runs:3
+        -:    1:#include "db.hpp"
+        -:    2:#include <memory>
+        -:    3:
+        -:    4:namespace campus {
+function _ZN6campus7requireEbiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_ called 2899 returned 98% blocks executed 59%
+     2899:    5:void require(bool ok, int status, const std::string &code, const std::string &message) {
+     2899:    6:    if (!ok)
+branch  0 taken 68 (fallthrough)
+branch  1 taken 2831
+       68:    7:        throw Error(status, code, message);
+call    0 returned 68
+call    1 returned 68
+branch  2 taken 68 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 68
+branch  5 taken 68 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 68
+branch  8 taken 68 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 68
+call   11 returned 68
+call   12 returned 0
+call   13 never executed
+call   14 never executed
+call   15 never executed
+     2831:    8:}
+        -:    9:
+function _ZN6campus2DbC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 246 returned 100% blocks executed 55%
+      246:   10:Db::Db(const std::string &path) {
+      246:   11:    if (sqlite3_open(path.c_str(), &handle_) != SQLITE_OK) {
+call    0 returned 246
+call    1 returned 246
+branch  2 taken 0 (fallthrough)
+branch  3 taken 246
+    #####:   12:        std::string message = handle_ ? sqlite3_errmsg(handle_) : "Cannot allocate database";
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+    #####:   13:        if (handle_) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+    #####:   14:            sqlite3_close(handle_);
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   15:            handle_ = nullptr;
+        -:   16:        }
+    #####:   17:        throw std::runtime_error(message);
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+    =====:   18:    }
+call    0 never executed
+        -:   19:    try {
+      246:   20:        sqlite3_busy_timeout(handle_, 10000);
+call    0 returned 246
+branch  1 taken 246 (fallthrough)
+branch  2 taken 0 (throw)
+      738:   21:        exec("PRAGMA foreign_keys=ON");
+call    0 returned 246
+call    1 returned 246
+branch  2 taken 246 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 246
+branch  5 taken 246 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 246
+call    8 returned 246
+call    9 never executed
+call   10 never executed
+      739:   22:        query("PRAGMA schema_version");
+call    0 returned 246
+call    1 returned 246
+branch  2 taken 246 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 246
+branch  5 taken 245 (fallthrough)
+branch  6 taken 1 (throw)
+call    7 returned 245
+call    8 returned 245
+call    9 returned 245
+call   10 returned 1
+call   11 returned 1
+        1:   23:    } catch (...) {
+call    0 returned 1
+        1:   24:        sqlite3_close(handle_);
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+        1:   25:        handle_ = nullptr;
+        1:   26:        throw;
+call    0 returned 1
+        1:   27:    }
+call    0 returned 1
+      245:   28:}
+        -:   29:
+function _ZN6campus2DbD2Ev called 245 returned 100% blocks executed 100%
+      245:   30:Db::~Db() {
+      245:   31:    if (handle_)
+branch  0 taken 245 (fallthrough)
+branch  1 taken 0
+      245:   32:        sqlite3_close(handle_);
+call    0 returned 245
+      245:   33:}
+        -:   34:
+function _ZN6campus2Db5queryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapS9_S6_bxydSaNSB_14adl_serializerES9_IhSaIhEEvEESaISH_EE called 2842 returned 100% blocks executed 56%
+     2842:   35:Json Db::query(const std::string &sql, const Params &params) {
+     2842:   36:    sqlite3_stmt *raw = nullptr;
+     2842:   37:    if (sqlite3_prepare_v2(handle_, sql.c_str(), -1, &raw, nullptr) != SQLITE_OK)
+call    0 returned 2842
+call    1 returned 2842
+branch  2 taken 2842 (fallthrough)
+branch  3 taken 0 (throw)
+branch  4 taken 0 (fallthrough)
+branch  5 taken 2842
+    #####:   38:        throw std::runtime_error(sqlite3_errmsg(handle_));
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+call    8 never executed
+     2842:   39:    std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)> stmt(raw, sqlite3_finalize);
+call    0 returned 2842
+     6333:   40:    for (size_t i = 0; i < params.size(); ++i) {
+call    0 returned 6333
+branch  1 taken 3491
+branch  2 taken 2842 (fallthrough)
+     3491:   41:        const auto &v = params[i];
+call    0 returned 3491
+     3491:   42:        int index = static_cast<int>(i + 1);
+        -:   43:        int rc;
+     3491:   44:        if (v.is_null())
+call    0 returned 3491
+branch  1 taken 110 (fallthrough)
+branch  2 taken 3381
+      110:   45:            rc = sqlite3_bind_null(raw, index);
+call    0 returned 110
+branch  1 taken 110 (fallthrough)
+branch  2 taken 0 (throw)
+     3381:   46:        else if (v.is_number_integer())
+call    0 returned 3381
+branch  1 taken 2376 (fallthrough)
+branch  2 taken 1005
+     2376:   47:            rc = sqlite3_bind_int64(raw, index, v.get<long long>());
+call    0 returned 2376
+branch  1 taken 2376 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2376
+branch  4 taken 2376 (fallthrough)
+branch  5 taken 0 (throw)
+     1005:   48:        else if (v.is_boolean())
+call    0 returned 1005
+branch  1 taken 61 (fallthrough)
+branch  2 taken 944
+       61:   49:            rc = sqlite3_bind_int(raw, index, v.get<bool>() ? 1 : 0);
+call    0 returned 61
+branch  1 taken 61 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 11 (fallthrough)
+branch  4 taken 50
+call    5 returned 61
+branch  6 taken 61 (fallthrough)
+branch  7 taken 0 (throw)
+        -:   50:        else {
+     944*:   51:            auto s = v.is_string() ? v.get<std::string>() : v.dump();
+call    0 returned 944
+branch  1 taken 944 (fallthrough)
+branch  2 taken 0
+call    3 returned 944
+branch  4 taken 944 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed (throw)
+      944:   52:            rc = sqlite3_bind_text(raw, index, s.c_str(), static_cast<int>(s.size()),
+call    0 returned 944
+call    1 returned 944
+call    2 returned 944
+branch  3 taken 944 (fallthrough)
+branch  4 taken 0 (throw)
+        -:   53:                                   SQLITE_TRANSIENT);
+      944:   54:        }
+call    0 returned 944
+call    1 never executed
+     3491:   55:        if (rc != SQLITE_OK)
+branch  0 taken 0 (fallthrough)
+branch  1 taken 3491
+    #####:   56:            throw std::runtime_error(sqlite3_errmsg(handle_));
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+call    8 never executed
+        -:   57:    }
+     2842:   58:    Json rows = Json::array();
+call    0 returned 2842
+branch  1 taken 2842 (fallthrough)
+branch  2 taken 0 (throw)
+        -:   59:    int rc;
+     3628:   60:    while ((rc = sqlite3_step(raw)) == SQLITE_ROW) {
+call    0 returned 3628
+branch  1 taken 3628 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 786
+branch  4 taken 2842 (fallthrough)
+      786:   61:        Json row = Json::object();
+call    0 returned 786
+branch  1 taken 786 (fallthrough)
+branch  2 taken 0 (throw)
+     6127:   62:        for (int i = 0; i < sqlite3_column_count(raw); ++i) {
+call    0 returned 6127
+branch  1 taken 6127 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 5341
+branch  4 taken 786 (fallthrough)
+     5341:   63:            const char *rawName = sqlite3_column_name(raw, i);
+call    0 returned 5341
+branch  1 taken 5341 (fallthrough)
+branch  2 taken 0 (throw)
+    5341*:   64:            std::string name = rawName ? rawName : "";
+branch  0 taken 5341 (fallthrough)
+branch  1 taken 0
+call    2 returned 5341
+branch  3 taken 5341 (fallthrough)
+branch  4 taken 0 (throw)
+     5341:   65:            int colType = sqlite3_column_type(raw, i);
+call    0 returned 5341
+branch  1 taken 5341 (fallthrough)
+branch  2 taken 0 (throw)
+     5341:   66:            if (colType == SQLITE_NULL)
+branch  0 taken 1276 (fallthrough)
+branch  1 taken 4065
+     1276:   67:                row[name] = nullptr;
+call    0 returned 1276
+call    1 returned 1276
+branch  2 taken 1276 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 1276
+branch  5 taken 1276 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 1276
+call    8 returned 1276
+call    9 returned 1276
+call   10 never executed
+call   11 never executed
+     4065:   68:            else if (colType == SQLITE_INTEGER)
+branch  0 taken 2955 (fallthrough)
+branch  1 taken 1110
+     2955:   69:                row[name] = sqlite3_column_int64(raw, i);
+call    0 returned 2955
+branch  1 taken 2955 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2955
+call    4 returned 2955
+branch  5 taken 2955 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 2955
+branch  8 taken 2955 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 2955
+call   11 returned 2955
+call   12 returned 2955
+call   13 never executed
+call   14 never executed
+        -:   70:            else {
+     1110:   71:                const unsigned char *text = sqlite3_column_text(raw, i);
+call    0 returned 1110
+branch  1 taken 1110 (fallthrough)
+branch  2 taken 0 (throw)
+     1110:   72:                int byteLen = sqlite3_column_bytes(raw, i);
+call    0 returned 1110
+branch  1 taken 1110 (fallthrough)
+branch  2 taken 0 (throw)
+     3330:   73:                row[name] = (text && byteLen > 0)
+branch  0 taken 1110 (fallthrough)
+branch  1 taken 0
+call    2 returned 1110
+branch  3 taken 1110 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 1110
+branch  6 taken 1110 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1110
+call    9 never executed
+    3330*:   74:                                ? std::string(reinterpret_cast<const char *>(text),
+branch  0 taken 1110 (fallthrough)
+branch  1 taken 0
+call    2 returned 1110
+branch  3 taken 1110 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 never executed
+call    6 returned 1110
+call    7 never executed
+     1110:   75:                                              static_cast<size_t>(byteLen))
+branch  0 taken 1110 (fallthrough)
+branch  1 taken 0
+branch  2 never executed (fallthrough)
+branch  3 never executed
+     4440:   76:                                : std::string();
+call    0 returned 1110
+branch  1 taken 1110 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1110
+call    4 returned 1110
+call    5 never executed
+        -:   77:            }
+     5341:   78:        }
+call    0 returned 5341
+call    1 never executed
+      786:   79:        rows.push_back(std::move(row));
+call    0 returned 786
+call    1 returned 786
+branch  2 taken 786 (fallthrough)
+branch  3 taken 0 (throw)
+      786:   80:    }
+call    0 returned 786
+call    1 never executed
+     2842:   81:    if (rc != SQLITE_DONE) {
+branch  0 taken 2 (fallthrough)
+branch  1 taken 2840
+        2:   82:        if (rc == SQLITE_BUSY || rc == SQLITE_LOCKED)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 0
+branch  2 taken 0 (fallthrough)
+branch  3 taken 2
+    #####:   83:            throw Error(503, "DATABASE_BUSY", "Database busy; retry with the same request key");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        2:   84:        if (rc == SQLITE_CONSTRAINT)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        5:   85:            throw Error(409, "CONSTRAINT_CONFLICT", "Unique or relational constraint violated");
+call    0 returned 1
+call    1 returned 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 1
+branch  5 taken 1 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 1
+branch  8 taken 1 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 1
+call   11 returned 1
+call   12 returned 1
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        1:   86:        throw std::runtime_error(sqlite3_errmsg(handle_));
+call    0 returned 1
+call    1 returned 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 1
+branch  5 taken 1 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 1
+call    8 never executed
+        -:   87:    }
+     2840:   88:    return rows;
+     2844:   89:}
+call    0 returned 2840
+call    1 returned 2
+call    2 returned 2
+        -:   90:
+function _ZN6campus2Db4execERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapS9_S6_bxydSaNSB_14adl_serializerES9_IhSaIhEEvEESaISH_EE called 1591 returned 100% blocks executed 100%
+     1591:   91:int Db::exec(const std::string &sql, const Params &params) {
+     1591:   92:    query(sql, params);
+call    0 returned 1591
+branch  1 taken 1590 (fallthrough)
+branch  2 taken 1 (throw)
+call    3 returned 1590
+     1590:   93:    return sqlite3_changes(handle_);
+call    0 returned 1590
+        -:   94:}
+        -:   95:
+function _ZNK6campus2Db8insertIdEv called 14 returned 100% blocks executed 100%
+       14:   96:long long Db::insertId() const { return sqlite3_last_insert_rowid(handle_); }
+call    0 returned 14
+        -:   97:
+function _ZN6campus10initializeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb called 5 returned 100% blocks executed 51%
+        5:   98:void initialize(const std::string &path, bool seed) {
+        5:   99:    Db db(path);
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+       15:  100:    db.exec("PRAGMA journal_mode=WAL");
+call    0 returned 5
+call    1 returned 5
+branch  2 taken 5 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 5
+branch  5 taken 5 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 5
+call    8 returned 5
+call    9 never executed
+call   10 never executed
+        5:  101:    Transaction tx(db);
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+        -:  102:    const std::vector<std::string> schema = {
+        -:  103:        "CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,username TEXT UNIQUE NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,merchant INTEGER NOT NULL DEFAULT 0,admin INTEGER NOT NULL DEFAULT 0,qualification TEXT NOT NULL DEFAULT 'none',reviewer INTEGER REFERENCES users(id),reviewed_at INTEGER)",
+        -:  104:        "CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),expires_at INTEGER NOT NULL)",
+        -:  105:        "CREATE TABLE IF NOT EXISTS areas(id INTEGER PRIMARY KEY,name TEXT UNIQUE NOT NULL,active INTEGER NOT NULL DEFAULT 1)",
+        -:  106:        "CREATE TABLE IF NOT EXISTS stores(id INTEGER PRIMARY KEY,owner_id INTEGER NOT NULL REFERENCES users(id),name TEXT NOT NULL,open INTEGER NOT NULL DEFAULT 1,delivery_fee INTEGER NOT NULL CHECK(delivery_fee>=0 AND delivery_fee<=10000))",
+        -:  107:        "CREATE TABLE IF NOT EXISTS dishes(id INTEGER PRIMARY KEY,store_id INTEGER NOT NULL REFERENCES stores(id),name TEXT NOT NULL,category TEXT NOT NULL,price INTEGER NOT NULL CHECK(price BETWEEN 1 AND 1000000),stock INTEGER NOT NULL CHECK(stock BETWEEN 0 AND 1000),on_sale INTEGER NOT NULL DEFAULT 1)",
+        -:  108:        "CREATE TABLE IF NOT EXISTS carts(user_id INTEGER NOT NULL REFERENCES users(id),dish_id INTEGER NOT NULL REFERENCES dishes(id),quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 1000),PRIMARY KEY(user_id,dish_id))",
+        -:  109:        "CREATE TABLE IF NOT EXISTS businesses(id INTEGER PRIMARY KEY,kind TEXT NOT NULL CHECK(kind IN ('order','errand')),owner_id INTEGER NOT NULL REFERENCES users(id),store_id INTEGER REFERENCES stores(id),state TEXT NOT NULL,amount INTEGER NOT NULL CHECK(amount>0),fee INTEGER NOT NULL CHECK(fee>=0),address TEXT NOT NULL,area_id INTEGER NOT NULL REFERENCES areas(id),created_at INTEGER NOT NULL,paid_at INTEGER,published_at INTEGER,made INTEGER NOT NULL DEFAULT 0,stock_restored INTEGER NOT NULL DEFAULT 0,cabinet TEXT,description TEXT,cancel_pending INTEGER NOT NULL DEFAULT 0,cancel_reason TEXT,exception_reason TEXT,previous_state TEXT,exception_admin INTEGER REFERENCES users(id),resolution TEXT,responsibility TEXT)",
+        -:  110:        "CREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY,business_id INTEGER NOT NULL REFERENCES businesses(id),dish_id INTEGER NOT NULL REFERENCES dishes(id),name TEXT NOT NULL,price INTEGER NOT NULL,quantity INTEGER NOT NULL)",
+        -:  111:        "CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY,business_id INTEGER UNIQUE NOT NULL REFERENCES businesses(id),courier_id INTEGER REFERENCES users(id),state TEXT NOT NULL,claimed_at INTEGER,picked_at INTEGER,delivered_at INTEGER,completed_at INTEGER,previous_state TEXT)",
+        -:  112:        "CREATE TABLE IF NOT EXISTS payments(business_id INTEGER PRIMARY KEY REFERENCES businesses(id),amount INTEGER NOT NULL CHECK(amount>0),paid_at INTEGER NOT NULL)",
+        -:  113:        "CREATE TABLE IF NOT EXISTS refunds(business_id INTEGER PRIMARY KEY REFERENCES businesses(id),amount INTEGER NOT NULL CHECK(amount>0),state TEXT NOT NULL,reason TEXT NOT NULL,updated_at INTEGER NOT NULL)",
+        -:  114:        "CREATE TABLE IF NOT EXISTS settlements(business_id INTEGER PRIMARY KEY REFERENCES businesses(id),courier_id INTEGER NOT NULL REFERENCES users(id),amount INTEGER NOT NULL CHECK(amount>0),created_at INTEGER NOT NULL)",
+        -:  115:        "CREATE TABLE IF NOT EXISTS secrets(business_id INTEGER PRIMARY KEY REFERENCES businesses(id),pickup_code TEXT NOT NULL,contact TEXT NOT NULL,created_at INTEGER NOT NULL,disclosed INTEGER NOT NULL DEFAULT 0)",
+        -:  116:        "CREATE TABLE IF NOT EXISTS requests(user_id INTEGER NOT NULL REFERENCES users(id),request_key TEXT NOT NULL,route TEXT NOT NULL,body TEXT NOT NULL,result TEXT NOT NULL,PRIMARY KEY(user_id,request_key))",
+        -:  117:        "CREATE TABLE IF NOT EXISTS logs(id INTEGER PRIMARY KEY,user_id INTEGER REFERENCES users(id),business_id INTEGER REFERENCES businesses(id),action TEXT NOT NULL,result TEXT NOT NULL,created_at INTEGER NOT NULL)",
+        -:  118:        "CREATE INDEX IF NOT EXISTS business_owner ON businesses(owner_id,created_at)",
+        -:  119:        "CREATE INDEX IF NOT EXISTS business_timeout ON businesses(state,created_at,paid_at,published_at)",
+        -:  120:        "CREATE INDEX IF NOT EXISTS tasks_courier ON tasks(courier_id,state)",
+        -:  121:        "CREATE INDEX IF NOT EXISTS dishes_store ON dishes(store_id,category,price)",
+       10:  122:        "CREATE INDEX IF NOT EXISTS logs_time ON logs(created_at)"};
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+      105:  123:    for (const auto &sql : schema)
+call    0 returned 5
+call    1 returned 5
+call    2 returned 100
+call    3 returned 105
+branch  4 taken 100
+branch  5 taken 5 (fallthrough)
+      100:  124:        db.exec(sql);
+call    0 returned 100
+call    1 returned 100
+branch  2 taken 100 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 100
+call    5 returned 100
+call    6 never executed
+      15*:  125:    if (seed && db.query("SELECT id FROM users LIMIT 1").empty()) {
+branch  0 taken 5 (fallthrough)
+branch  1 taken 0
+call    2 returned 5
+call    3 returned 5
+branch  4 taken 5 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5
+branch  7 taken 5 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 5
+branch 10 taken 5 (fallthrough)
+branch 11 taken 0
+branch 12 taken 5 (fallthrough)
+branch 13 taken 0
+call   14 returned 5
+branch 15 taken 5 (fallthrough)
+branch 16 taken 0
+call   17 returned 5
+branch 18 taken 5 (fallthrough)
+branch 19 taken 0
+branch 20 taken 5 (fallthrough)
+branch 21 taken 0
+call   22 returned 5
+branch 23 taken 5 (fallthrough)
+branch 24 taken 0
+branch 25 never executed (fallthrough)
+branch 26 never executed
+call   27 never executed
+branch 28 never executed (fallthrough)
+branch 29 never executed
+call   30 never executed
+branch 31 never executed (fallthrough)
+branch 32 never executed
+branch 33 never executed (fallthrough)
+branch 34 never executed
+call   35 never executed
+       35:  126:        for (const auto &name :
+       40:  127:             {"customer", "customer2", "merchant", "courier", "courier2", "admin"}) {
+call    0 returned 5
+call    1 returned 5
+branch  2 taken 30
+branch  3 taken 5 (fallthrough)
+       30:  128:            std::string salt = randomToken();
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+      300:  129:            db.exec(
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 30
+branch  4 taken 30 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 30
+branch  7 taken 30 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 30
+call   10 returned 30
+branch 11 taken 180 (fallthrough)
+branch 12 taken 30
+call   13 returned 180
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+call   18 never executed
+        -:  130:                "INSERT INTO users(username,salt,password_hash,merchant,admin,qualification) VALUES(?,?,?,?,?,?)",
+       90:  131:                {name, salt, passwordHash("Demo12345!", salt), std::string(name) == "merchant",
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 30
+branch  4 taken 30 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 30
+branch  7 taken 30 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 30
+call   10 returned 30
+call   11 never executed
+call   12 never executed
+call   13 never executed
+       60:  132:                 std::string(name) == "admin",
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 30
+call    4 never executed
+       60:  133:                 std::string(name).find("courier") == 0 ? "active" : "none"});
+call    0 returned 30
+branch  1 taken 10 (fallthrough)
+branch  2 taken 20
+call    3 returned 30
+call    4 returned 30
+call    5 never executed
+       30:  134:        }
+call    0 returned 30
+call    1 never executed
+       15:  135:        db.exec("INSERT INTO areas(name) VALUES('North dormitory'),('South dormitory')");
+call    0 returned 5
+call    1 returned 5
+branch  2 taken 5 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 5
+branch  5 taken 5 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 5
+call    8 returned 5
+call    9 never executed
+call   10 never executed
+       15:  136:        db.exec("INSERT INTO stores(owner_id,name,delivery_fee) VALUES(3,'Campus Kitchen',200)");
+call    0 returned 5
+call    1 returned 5
+branch  2 taken 5 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 5
+branch  5 taken 5 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 5
+call    8 returned 5
+call    9 never executed
+call   10 never executed
+       15:  137:        db.exec(
+call    0 returned 5
+call    1 returned 5
+branch  2 taken 5 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 5
+branch  5 taken 5 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 5
+call    8 returned 5
+call    9 never executed
+call   10 never executed
+        -:  138:            "INSERT INTO dishes(store_id,name,category,price,stock) VALUES(1,'Chicken rice','Rice',1800,100),(1,'Tomato noodles','Noodles',1200,100)");
+        -:  139:    }
+        5:  140:    tx.commit();
+call    0 returned 5
+branch  1 taken 5 (fallthrough)
+branch  2 taken 0 (throw)
+      155:  141:}
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 30
+branch  4 taken 30 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 30
+branch  7 taken 30 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 30
+branch 10 taken 30 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 30
+call   13 returned 30
+branch 14 taken 30 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 30
+call   17 returned 30
+branch 18 taken 30 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 30
+branch 21 taken 30 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 5
+call   24 returned 5
+call   25 returned 5
+branch 26 never executed (fallthrough)
+branch 27 never executed
+branch 28 never executed (fallthrough)
+branch 29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+call   33 never executed
+        -:  142:} // namespace campus

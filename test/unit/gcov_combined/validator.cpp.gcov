@@ -1,0 +1,861 @@
+        -:    0:Source:src/validator.cpp
+        -:    0:Graph:build/validator.gcno
+        -:    0:Data:build/validator.gcda
+        -:    0:Runs:3
+        -:    1:#include "validator.hpp"
+        -:    2:#include <algorithm>
+        -:    3:#include <limits>
+        -:    4:#include <regex>
+        -:    5:#include <set>
+        -:    6:
+        -:    7:namespace campus {
+function _ZN6campus7integerERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEERKSA_xx called 450 returned 98% blocks executed 95%
+      450:    8:long long integer(const Json &body, const std::string &name, long long min, long long max) {
+      456:    9:    require(body.is_object() && body.contains(name) && body[name].is_number_integer(), 400,
+call    0 returned 450
+branch  1 taken 450 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 450
+branch  4 taken 449 (fallthrough)
+branch  5 taken 1
+call    6 returned 449
+branch  7 taken 449 (fallthrough)
+branch  8 taken 0 (throw)
+branch  9 taken 448 (fallthrough)
+branch 10 taken 1
+call   11 returned 448
+branch 12 taken 448 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 448
+branch 15 taken 444 (fallthrough)
+branch 16 taken 4
+call   17 returned 450
+branch 18 taken 444 (fallthrough)
+branch 19 taken 6 (throw)
+call   20 returned 444
+call   21 returned 6
+      906:   10:            "INVALID_FIELD", name + " must be an integer");
+call    0 returned 450
+branch  1 taken 450 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 444
+call    4 returned 6
+call    5 returned 0
+      444:   11:    if (body[name].is_number_unsigned()) {
+call    0 returned 444
+call    1 returned 444
+branch  2 taken 1 (fallthrough)
+branch  3 taken 443
+       3*:   12:        require(body[name].get<unsigned long long>() <=
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 never executed
+call   10 returned 1
+        1:   13:                    static_cast<unsigned long long>(std::numeric_limits<long long>::max()),
+call    0 returned 1
+call    1 returned 1
+branch  2 taken 0 (fallthrough)
+branch  3 taken 1 (throw)
+       3*:   14:                400, "INVALID_FIELD", name + " out of range");
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 never executed
+call    4 returned 1
+call    5 returned 0
+        -:   15:    }
+      443:   16:    long long result = body[name].get<long long>();
+call    0 returned 443
+call    1 returned 443
+     1329:   17:    require(result >= min && result <= max, 400, "INVALID_FIELD", name + " out of range");
+call    0 returned 443
+branch  1 taken 443 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 443
+branch  4 taken 443 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 441 (fallthrough)
+branch  7 taken 2
+branch  8 taken 439 (fallthrough)
+branch  9 taken 2
+call   10 returned 443
+branch 11 taken 439 (fallthrough)
+branch 12 taken 4 (throw)
+call   13 returned 439
+call   14 returned 439
+call   15 returned 4
+call   16 returned 4
+      439:   18:    return result;
+        -:   19:}
+        -:   20:
+function _ZN6campus11stringFieldERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEERKSA_y called 98 returned 94% blocks executed 100%
+       98:   21:std::string stringField(const Json &body, const std::string &name, size_t max) {
+      100:   22:    require(body.is_object() && body.contains(name) && body[name].is_string(), 400, "INVALID_FIELD",
+call    0 returned 98
+branch  1 taken 98 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 98
+branch  4 taken 98 (fallthrough)
+branch  5 taken 0
+call    6 returned 98
+branch  7 taken 98 (fallthrough)
+branch  8 taken 0 (throw)
+branch  9 taken 97 (fallthrough)
+branch 10 taken 1
+call   11 returned 97
+branch 12 taken 97 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 97
+branch 15 taken 96 (fallthrough)
+branch 16 taken 1
+call   17 returned 98
+branch 18 taken 96 (fallthrough)
+branch 19 taken 2 (throw)
+call   20 returned 96
+call   21 returned 2
+      198:   23:            name + " must be text");
+call    0 returned 98
+branch  1 taken 98 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 96
+call    4 returned 2
+call    5 returned 0
+       96:   24:    auto result = body[name].get<std::string>();
+call    0 returned 96
+call    1 returned 96
+       99:   25:    require(!result.empty() && result.size() <= max && result.find('\0') == std::string::npos, 400,
+call    0 returned 96
+branch  1 taken 96 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 96
+branch  4 taken 95 (fallthrough)
+branch  5 taken 1
+call    6 returned 95
+branch  7 taken 94 (fallthrough)
+branch  8 taken 1
+call    9 returned 94
+branch 10 taken 93 (fallthrough)
+branch 11 taken 1
+call   12 returned 96
+branch 13 taken 93 (fallthrough)
+branch 14 taken 3 (throw)
+call   15 returned 93
+call   16 returned 3
+      195:   26:            "INVALID_FIELD", name + " empty or too long");
+call    0 returned 96
+branch  1 taken 96 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 93
+call    4 returned 3
+       94:   27:    require(result.find_first_not_of(" \t\r\n") != std::string::npos, 400, "INVALID_FIELD",
+call    0 returned 93
+branch  1 taken 93 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 93
+call    4 returned 93
+branch  5 taken 92 (fallthrough)
+branch  6 taken 1 (throw)
+call    7 returned 92
+call    8 returned 1
+      187:   28:            name + " must not be blank");
+call    0 returned 93
+branch  1 taken 93 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 92
+call    4 returned 1
+       92:   29:    return result;
+        4:   30:}
+call    0 returned 4
+        -:   31:
+function _ZN6campus4flagERKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEERKSA_b called 28 returned 96% blocks executed 100%
+       28:   32:bool flag(const Json &body, const std::string &name, bool fallback) {
+       28:   33:    if (!body.is_object() || !body.contains(name))
+call    0 returned 28
+branch  1 taken 27 (fallthrough)
+branch  2 taken 1
+call    3 returned 27
+branch  4 taken 17 (fallthrough)
+branch  5 taken 10
+branch  6 taken 18 (fallthrough)
+branch  7 taken 10
+       18:   34:        return fallback;
+       30:   35:    require(body[name].is_boolean(), 400, "INVALID_FIELD", name + " must be boolean");
+call    0 returned 10
+branch  1 taken 10 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 10
+branch  4 taken 10 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 10
+branch  7 taken 10 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 10
+call   10 returned 10
+branch 11 taken 9 (fallthrough)
+branch 12 taken 1 (throw)
+call   13 returned 9
+call   14 returned 9
+call   15 returned 1
+call   16 returned 1
+        9:   36:    return body[name].get<bool>();
+call    0 returned 9
+call    1 returned 9
+        -:   37:}
+        -:   38:
+function _ZN6campus7parseIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 79 returned 89% blocks executed 74%
+       79:   39:long long parseId(const std::string &raw) {
+      242:   40:    require(!raw.empty() && raw.size() <= 18, 400, "INVALID_ID", "Resource ID out of range");
+call    0 returned 79
+branch  1 taken 79 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 79
+branch  4 taken 79 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 79
+branch  7 taken 78 (fallthrough)
+branch  8 taken 1
+call    9 returned 78
+branch 10 taken 74 (fallthrough)
+branch 11 taken 4
+call   12 returned 79
+branch 13 taken 74 (fallthrough)
+branch 14 taken 5 (throw)
+call   15 returned 74
+call   16 returned 74
+call   17 returned 5
+call   18 returned 5
+call   19 returned 0
+      171:   41:    for (char ch : raw) {
+call    0 returned 74
+call    1 returned 74
+call    2 returned 99
+call    3 returned 171
+branch  4 taken 99
+branch  5 taken 72 (fallthrough)
+      396:   42:        require(ch >= '0' && ch <= '9', 400, "INVALID_ID", "Resource ID must be numeric");
+call    0 returned 99
+branch  1 taken 99 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 99
+branch  4 taken 99 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 98 (fallthrough)
+branch  7 taken 1
+branch  8 taken 97 (fallthrough)
+branch  9 taken 1
+call   10 returned 99
+branch 11 taken 97 (fallthrough)
+branch 12 taken 2 (throw)
+call   13 returned 97
+call   14 returned 97
+call   15 returned 97
+call   16 returned 2
+call   17 returned 2
+        -:   43:    }
+       72:   44:    long long id = 0;
+        -:   45:    try {
+       72:   46:        id = std::stoll(raw);
+call    0 returned 72
+branch  1 taken 72 (fallthrough)
+branch  2 taken 0 (throw)
+    =====:   47:    } catch (const std::exception &) {
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+    =====:   48:        throw Error(400, "INVALID_ID", "Resource ID out of range");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+branch  8 never executed (fallthrough)
+branch  9 never executed (throw)
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+    =====:   49:    }
+call    0 never executed
+      218:   50:    require(id >= 1, 400, "INVALID_ID", "Resource ID must be positive");
+call    0 returned 72
+branch  1 taken 72 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 72
+branch  4 taken 72 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 72
+branch  7 taken 70 (fallthrough)
+branch  8 taken 2 (throw)
+call    9 returned 70
+call   10 returned 70
+call   11 returned 2
+call   12 returned 2
+       70:   51:    return id;
+        -:   52:}
+        -:   53:
+function _ZN6campus16parseQueryParamsERKSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_ESaIS8_EE called 6 returned 33% blocks executed 82%
+        6:   54:Json parseQueryParams(const std::vector<std::pair<std::string, std::string>> &rawParams) {
+        -:   55:    static const std::set<std::string> numeric = {"store_id", "price_min", "price_max",
+        -:   56:                                                  "on_sale",  "open",      "offset",
+        6:   57:                                                  "area_id",  "fee_min",   "fee_max"};
+branch  0 taken 2 (fallthrough)
+branch  1 taken 4
+call    2 returned 2
+branch  3 taken 2 (fallthrough)
+branch  4 taken 0
+call    5 returned 2
+branch  6 taken 2 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 2
+call    9 returned 2
+branch 10 never executed (fallthrough)
+branch 11 never executed
+call   12 never executed
+        6:   58:    static const std::regex numericPattern("[0-9]{1,10}");
+branch  0 taken 2 (fallthrough)
+branch  1 taken 4
+call    2 returned 2
+branch  3 taken 2 (fallthrough)
+branch  4 taken 0
+call    5 returned 2
+branch  6 taken 2 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 2
+call    9 returned 2
+branch 10 never executed (fallthrough)
+branch 11 never executed
+call   12 never executed
+        6:   59:    Json input = Json::object();
+call    0 returned 6
+       14:   60:    for (const auto &parameter : rawParams) {
+call    0 returned 6
+call    1 returned 6
+call    2 returned 12
+call    3 returned 8
+call    4 returned 14
+branch  5 taken 12
+branch  6 taken 2 (fallthrough)
+       37:   61:        require(!input.contains(parameter.first), 400, "DUPLICATE_PARAMETER",
+call    0 returned 12
+branch  1 taken 12 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 12
+branch  4 taken 12 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 12
+branch  7 taken 12 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 12
+branch 10 taken 11 (fallthrough)
+branch 11 taken 1 (throw)
+call   12 returned 11
+call   13 returned 11
+call   14 returned 1
+call   15 returned 1
+        -:   62:                "Duplicate query parameter");
+       11:   63:        if (numeric.count(parameter.first)) {
+call    0 returned 11
+branch  1 taken 11 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 10 (fallthrough)
+branch  4 taken 1
+       33:   64:            require(std::regex_match(parameter.second, numericPattern), 400, "INVALID_PARAMETER",
+call    0 returned 10
+branch  1 taken 10 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 10
+branch  4 taken 10 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 10
+branch  7 taken 10 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 10
+branch 10 taken 7 (fallthrough)
+branch 11 taken 3 (throw)
+call   12 returned 7
+call   13 returned 7
+call   14 returned 3
+call   15 returned 3
+        -:   65:                    "Integer query parameter required");
+        7:   66:            input[parameter.first] = std::stoll(parameter.second);
+call    0 returned 7
+branch  1 taken 7 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 7
+call    4 returned 7
+branch  5 taken 7 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 7
+branch  8 taken 7 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 7
+call   11 returned 7
+call   12 returned 7
+call   13 never executed
+call   14 never executed
+        -:   67:        } else {
+        1:   68:            input[parameter.first] = parameter.second;
+call    0 returned 1
+branch  1 taken 1 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 1 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1
+call   10 returned 1
+call   11 returned 1
+call   12 never executed
+call   13 never executed
+        -:   69:        }
+        -:   70:    }
+        2:   71:    return input;
+        4:   72:}
+call    0 returned 4
+        -:   73:
+function _ZN6campus17computeOrderQuoteExbxRKN8nlohmann16json_abi_v3_11_310basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbxydSaNS1_14adl_serializerES4_IhSaIhEEvEERKSt8functionIFNS_9QuoteDishExEE called 31 returned 45% blocks executed 72%
+       31:   74:OrderQuoteResult computeOrderQuote(long long storeId, bool storeOpen, long long deliveryFee,
+        -:   75:                                   const Json &body,
+        -:   76:                                   const std::function<QuoteDish(long long)> &loadDish) {
+      124:   77:    require(storeOpen, 409, "STORE_CLOSED", "Store closed");
+call    0 returned 31
+branch  1 taken 31 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 31
+branch  4 taken 31 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 31
+branch  7 taken 30 (fallthrough)
+branch  8 taken 1 (throw)
+call    9 returned 30
+call   10 returned 30
+call   11 returned 1
+call   12 returned 1
+      180:   78:    require(body.is_object() && body.contains("items") && body["items"].is_array() &&
+call    0 returned 30
+branch  1 taken 30 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 30
+branch  4 taken 30 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 30
+call    7 returned 30
+branch  8 taken 30 (fallthrough)
+branch  9 taken 0 (throw)
+branch 10 taken 29 (fallthrough)
+branch 11 taken 1
+call   12 returned 29
+branch 13 taken 29 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 29
+branch 16 taken 28 (fallthrough)
+branch 17 taken 1
+call   18 returned 30
+branch 19 taken 26 (fallthrough)
+branch 20 taken 4 (throw)
+call   21 returned 26
+call   22 returned 26
+call   23 returned 4
+call   24 returned 4
+       60:   79:                !body["items"].empty() && body["items"].size() <= 100,
+branch  0 taken 30 (fallthrough)
+branch  1 taken 0
+call    2 returned 28
+branch  3 taken 28 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 28
+branch  6 taken 27 (fallthrough)
+branch  7 taken 1
+call    8 returned 27
+branch  9 taken 27 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 27
+branch 12 taken 26 (fallthrough)
+branch 13 taken 1
+        -:   80:            400, "INVALID_ITEMS", "1-100 order items required");
+      131:   81:    require(integer(body, "expected_delivery_fee", 0, 10000) == deliveryFee, 409, "PRICE_CHANGED",
+call    0 returned 26
+branch  1 taken 26 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 26
+branch  4 taken 26 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 26
+branch  7 taken 26 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 26
+branch 10 taken 26 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 26
+branch 13 taken 25 (fallthrough)
+branch 14 taken 1 (throw)
+call   15 returned 25
+call   16 returned 25
+call   17 returned 25
+call   18 returned 1
+call   19 returned 1
+call   20 returned 1
+        -:   82:            "Delivery fee changed; confirm latest quote");
+        -:   83:
+       25:   84:    Json items = Json::array();
+call    0 returned 25
+branch  1 taken 25 (fallthrough)
+branch  2 taken 0 (throw)
+       25:   85:    Json lines = Json::array();
+call    0 returned 25
+branch  1 taken 25 (fallthrough)
+branch  2 taken 0 (throw)
+       25:   86:    std::set<long long> seen;
+call    0 returned 25
+       25:   87:    long long amount = deliveryFee;
+        -:   88:
+      141:   89:    for (const auto &item : body["items"]) {
+call    0 returned 25
+branch  1 taken 25 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 25
+call    4 returned 25
+call    5 returned 127
+branch  6 taken 127 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 116
+branch  9 taken 116 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 141
+branch 12 taken 141 (fallthrough)
+branch 13 taken 0 (throw)
+branch 14 taken 127
+branch 15 taken 14 (fallthrough)
+      254:   90:        auto id = integer(item, "dish_id", 1, 1000000000);
+call    0 returned 127
+branch  1 taken 127 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 127
+branch  4 taken 127 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 127
+call    7 never executed
+      254:   91:        auto qty = integer(item, "quantity", 1, 1000);
+call    0 returned 127
+branch  1 taken 127 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 127
+branch  4 taken 125 (fallthrough)
+branch  5 taken 2 (throw)
+call    6 returned 125
+call    7 returned 2
+      376:   92:        require(seen.insert(id).second, 400, "DUPLICATE_ITEM", "Merge duplicate dish entries");
+call    0 returned 125
+branch  1 taken 125 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 125
+branch  4 taken 125 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 125
+branch  7 taken 125 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 125
+branch 10 taken 124 (fallthrough)
+branch 11 taken 1 (throw)
+call   12 returned 124
+call   13 returned 124
+call   14 returned 1
+call   15 returned 1
+      124:   93:        QuoteDish dish = loadDish(id);
+call    0 returned 124
+branch  1 taken 123 (fallthrough)
+branch  2 taken 1 (throw)
+      492:   94:        require(dish.storeId == storeId, 400, "CROSS_STORE", "One store per order");
+call    0 returned 123
+branch  1 taken 123 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 123
+branch  4 taken 123 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 123
+branch  7 taken 122 (fallthrough)
+branch  8 taken 1 (throw)
+call    9 returned 122
+call   10 returned 122
+call   11 returned 1
+call   12 returned 1
+      488:   95:        require(dish.onSale && dish.stock >= qty, 409, "OUT_OF_STOCK",
+call    0 returned 122
+branch  1 taken 122 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 122
+branch  4 taken 122 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 121 (fallthrough)
+branch  7 taken 1
+branch  8 taken 118 (fallthrough)
+branch  9 taken 3
+call   10 returned 122
+branch 11 taken 118 (fallthrough)
+branch 12 taken 4 (throw)
+call   13 returned 118
+call   14 returned 118
+call   15 returned 4
+call   16 returned 4
+        -:   96:                "Dish unavailable or insufficient stock");
+      592:   97:        require(integer(item, "expected_price", 1, 1000000) == dish.price, 409, "PRICE_CHANGED",
+call    0 returned 118
+branch  1 taken 118 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 118
+branch  4 taken 118 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 118
+branch  7 taken 118 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 118
+branch 10 taken 118 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 118
+branch 13 taken 116 (fallthrough)
+branch 14 taken 2 (throw)
+call   15 returned 116
+call   16 returned 116
+call   17 returned 116
+call   18 returned 2
+call   19 returned 2
+call   20 returned 2
+        -:   98:                "Dish price changed; confirm latest quote");
+        -:   99:
+      116:  100:        long long subtotal = dish.price * qty;
+     1508:  101:        items.push_back({{"id", dish.id},
+branch  0 taken 464 (fallthrough)
+branch  1 taken 116
+call    2 returned 464
+call    3 returned 232
+call    4 returned 232
+call    5 returned 232
+call    6 returned 232
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+        -:  102:                         {"name", dish.name},
+        -:  103:                         {"price", dish.price},
+        -:  104:                         {"quantity", qty}});
+     1856:  105:        lines.push_back({{"dish_id", dish.id},
+branch  0 taken 580 (fallthrough)
+branch  1 taken 116
+call    2 returned 580
+call    3 returned 232
+call    4 returned 232
+call    5 returned 232
+call    6 returned 232
+call    7 returned 232
+branch  8 never executed (fallthrough)
+branch  9 never executed
+call   10 never executed
+call   11 never executed
+call   12 never executed
+call   13 never executed
+call   14 never executed
+call   15 never executed
+        -:  106:                         {"name", dish.name},
+        -:  107:                         {"price", dish.price},
+        -:  108:                         {"quantity", qty},
+        -:  109:                         {"subtotal", subtotal}});
+      116:  110:        amount += subtotal;
+        7:  111:    }
+call    0 returned 7
+        -:  112:
+       14:  113:    return OrderQuoteResult{std::move(items), std::move(lines), amount - deliveryFee, deliveryFee,
+call    0 returned 14
+call    1 returned 14
+call    2 returned 14
+call    3 returned 14
+       28:  114:                            amount};
+     2483:  115:}
+call    0 returned 116
+branch  1 taken 116 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 116
+call    4 returned 116
+branch  5 taken 116 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 116
+branch  8 taken 116 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 116
+branch 11 taken 116 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 116
+branch 14 taken 116 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 116
+branch 17 taken 116 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 116
+call   20 returned 116
+branch 21 taken 116 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 116
+branch 24 taken 116 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 116
+call   27 returned 116
+branch 28 taken 116 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 116
+branch 31 taken 116 (fallthrough)
+branch 32 taken 0 (throw)
+branch 33 taken 232 (fallthrough)
+branch 34 taken 116
+branch 35 taken 232 (fallthrough)
+branch 36 taken 116
+branch 37 taken 232 (fallthrough)
+branch 38 taken 116
+branch 39 taken 232 (fallthrough)
+branch 40 taken 116
+call   41 returned 116
+branch 42 taken 116 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 116
+call   45 returned 116
+branch 46 taken 116 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 116
+branch 49 taken 116 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 116
+branch 52 taken 116 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 116
+branch 55 taken 116 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 116
+branch 58 taken 116 (fallthrough)
+branch 59 taken 0 (throw)
+call   60 returned 116
+call   61 returned 116
+branch 62 taken 116 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 116
+branch 65 taken 116 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 116
+call   68 returned 116
+branch 69 taken 116 (fallthrough)
+branch 70 taken 0 (throw)
+call   71 returned 116
+branch 72 taken 116 (fallthrough)
+branch 73 taken 0 (throw)
+call   74 returned 116
+call   75 returned 116
+branch 76 taken 116 (fallthrough)
+branch 77 taken 0 (throw)
+call   78 returned 116
+branch 79 taken 116 (fallthrough)
+branch 80 taken 0 (throw)
+branch 81 taken 232 (fallthrough)
+branch 82 taken 116
+branch 83 taken 232 (fallthrough)
+branch 84 taken 116
+branch 85 taken 232 (fallthrough)
+branch 86 taken 116
+branch 87 taken 232 (fallthrough)
+branch 88 taken 116
+branch 89 taken 232 (fallthrough)
+branch 90 taken 116
+call   91 returned 116
+call   92 returned 14
+call   93 returned 14
+call   94 returned 14
+branch 95 never executed (fallthrough)
+branch 96 never executed
+branch 97 never executed (fallthrough)
+branch 98 never executed
+branch 99 never executed (fallthrough)
+branch 100 never executed
+call   101 never executed
+branch 102 never executed (fallthrough)
+branch 103 never executed
+branch 104 never executed (fallthrough)
+branch 105 never executed
+branch 106 never executed (fallthrough)
+branch 107 never executed
+call   108 never executed
+branch 109 never executed (fallthrough)
+branch 110 never executed
+branch 111 never executed (fallthrough)
+branch 112 never executed
+branch 113 never executed (fallthrough)
+branch 114 never executed
+call   115 never executed
+branch 116 never executed (fallthrough)
+branch 117 never executed
+branch 118 never executed (fallthrough)
+branch 119 never executed
+branch 120 never executed (fallthrough)
+branch 121 never executed
+call   122 never executed
+branch 123 never executed (fallthrough)
+branch 124 never executed
+branch 125 never executed (fallthrough)
+branch 126 never executed
+call   127 never executed
+branch 128 never executed (fallthrough)
+branch 129 never executed
+branch 130 never executed (fallthrough)
+branch 131 never executed
+branch 132 never executed (fallthrough)
+branch 133 never executed
+call   134 never executed
+branch 135 never executed (fallthrough)
+branch 136 never executed
+branch 137 never executed (fallthrough)
+branch 138 never executed
+branch 139 never executed (fallthrough)
+branch 140 never executed
+call   141 never executed
+branch 142 never executed (fallthrough)
+branch 143 never executed
+branch 144 never executed (fallthrough)
+branch 145 never executed
+branch 146 never executed (fallthrough)
+branch 147 never executed
+call   148 never executed
+branch 149 never executed (fallthrough)
+branch 150 never executed
+branch 151 never executed (fallthrough)
+branch 152 never executed
+branch 153 never executed (fallthrough)
+branch 154 never executed
+call   155 never executed
+branch 156 never executed (fallthrough)
+branch 157 never executed
+branch 158 never executed (fallthrough)
+branch 159 never executed
+branch 160 never executed (fallthrough)
+branch 161 never executed
+call   162 never executed
+branch 163 never executed (fallthrough)
+branch 164 never executed
+branch 165 never executed (fallthrough)
+branch 166 never executed
+call   167 never executed
+call   168 returned 11
+call   169 returned 11
+call   170 returned 11
+        -:  116:} // namespace campus

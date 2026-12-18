@@ -1,0 +1,289 @@
+﻿================ verify_db_ctor_resource_lifecycle ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.927s
+GOTO program processing time: 0.011s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.007s (37 assignments)
+Caching time: 0.000s (removed 2 assertions)
+Slicing time: 0.000s (removed 21 assignments)
+Generated 9 VCC(s), 4 remaining after simplification (14 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.010s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/baseline_model.c line 32 column 5 function verify_db_ctor_resource_lifecycle thread 0
+----------------------------------------------------
+  handle = (signed int *)(&dynamic_1_value)
+System.Management.Automation.RemoteException
+State 5 file analyze/ESBMC/baseline_model.c line 38 column 5 function verify_db_ctor_resource_lifecycle thread 0
+----------------------------------------------------
+  pragma_ok = 0
+System.Management.Automation.RemoteException
+State 6 file analyze/ESBMC/baseline_model.c line 46 column 1 function verify_db_ctor_resource_lifecycle thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/baseline_model.c line 46 column 1 function verify_db_ctor_resource_lifecycle
+  dereference failure: forgotten memory: dynamic_1_value
+  CWE: CWE-401
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_db_ctor_resource_lifecycle
+  PASSED       [verify_db_ctor_resource_lifecycle.heap-object-out-of-bounds.1]         line 36  dereference failure: Access to object out of bounds: heap object
+  PASSED       [verify_db_ctor_resource_lifecycle.assertion.1]                         line 36  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_db_ctor_resource_lifecycle.null-pointer-dereference.1]          line 36  dereference failure: NULL pointer
+  NOT CHECKED  [verify_db_ctor_resource_lifecycle.invalidated-dynamic-object.1]        line 36  dereference failure: invalidated dynamic object
+  PASSED       [verify_db_ctor_resource_lifecycle.free-non-zero-offset.1]              line 45  Operand of free must have zero pointer offset
+  NOT CHECKED  [verify_db_ctor_resource_lifecycle.invalidated-dynamic-object-freed.1]  line 45  dereference failure: invalidated dynamic object freed
+  FAILED       [verify_db_ctor_resource_lifecycle.memory-leak.1]                       line 46  dereference failure: forgotten memory: dynamic_1_value
+System.Management.Automation.RemoteException
+** 1 of 7 properties failed, 3 passed, 3 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_db_query_column_text ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.901s
+GOTO program processing time: 0.009s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.000s (26 assignments)
+Caching time: 0.001s (removed 0 assertions)
+Slicing time: 0.000s (removed 20 assignments)
+Generated 4 VCC(s), 1 remaining after simplification (6 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.005s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/baseline_model.c line 59 column 5 function verify_db_query_column_text thread 0
+----------------------------------------------------
+  oom_or_null = 1
+System.Management.Automation.RemoteException
+State 2 file analyze/ESBMC/baseline_model.c line 60 column 5 function verify_db_query_column_text thread 0
+----------------------------------------------------
+  text_ptr = 0
+System.Management.Automation.RemoteException
+State 3 file analyze/ESBMC/baseline_model.c line 61 column 5 function verify_db_query_column_text thread 0
+----------------------------------------------------
+  col_bytes = 0 (00000000 00000000 00000000 00000000)
+System.Management.Automation.RemoteException
+State 4 file analyze/ESBMC/baseline_model.c line 65 column 9 function verify_db_query_column_text thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/baseline_model.c line 65 column 9 function verify_db_query_column_text
+  dereference failure: NULL pointer
+  CWE: CWE-476
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_db_query_column_text
+  PASSED       [verify_db_query_column_text.assertion.1]                 line 65  dereference failure: Incorrect alignment when accessing data object
+  FAILED       [verify_db_query_column_text.null-pointer-dereference.1]  line 65  dereference failure: NULL pointer
+  PASSED       [verify_db_query_column_text.array-bounds-violated.1]     line 65  dereference failure: array bounds violated
+System.Management.Automation.RemoteException
+** 1 of 3 properties failed, 2 passed
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_main_argv_conversion ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.920s
+GOTO program processing time: 0.009s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.001s (24 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 19 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (5 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.001s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/baseline_model.c line 81 column 5 function verify_main_argv_conversion thread 0
+----------------------------------------------------
+  size = 0 (00000000 00000000 00000000 00000000)
+System.Management.Automation.RemoteException
+State 3 file analyze/ESBMC/baseline_model.c line 85 column 5 function verify_main_argv_conversion thread 0
+----------------------------------------------------
+  len = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+System.Management.Automation.RemoteException
+State 4 file analyze/ESBMC/baseline_model.c line 86 column 5 function verify_main_argv_conversion thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/baseline_model.c line 86 column 5 function verify_main_argv_conversion
+  assertion len > 0
+  len > 0
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_main_argv_conversion
+  FAILED       [verify_main_argv_conversion.assertion.1]  line 86  assertion len > 0
+System.Management.Automation.RemoteException
+** 1 of 1 properties failed
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_order_total_with_constraints ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.846s
+GOTO program processing time: 0.008s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Unwinding loop 32 iteration 1   file analyze/ESBMC/baseline_model.c line 108 column 5 function verify_order_total_with_constraints
+Unwinding loop 32 iteration 2   file analyze/ESBMC/baseline_model.c line 108 column 5 function verify_order_total_with_constraints
+Unwinding loop 32 iteration 3   file analyze/ESBMC/baseline_model.c line 108 column 5 function verify_order_total_with_constraints
+Unwinding loop 32 iteration 4   file analyze/ESBMC/baseline_model.c line 108 column 5 function verify_order_total_with_constraints
+Unwinding loop 32 iteration 5   file analyze/ESBMC/baseline_model.c line 108 column 5 function verify_order_total_with_constraints
+Symex completed in: 0.003s (113 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 45 assignments)
+Generated 16 VCC(s), 16 remaining after simplification (68 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.002s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.949s
+BMC program time: 0.960s
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_order_total_with_constraints
+  PASSED       [verify_order_total_with_constraints.arithmetic-overflow.1]  line 108  arithmetic overflow on add
+  PASSED       [verify_order_total_with_constraints.arithmetic-overflow.2]  line 113  arithmetic overflow on add
+  PASSED       [verify_order_total_with_constraints.arithmetic-overflow.3]  line 113  arithmetic overflow on mul
+  PASSED       [verify_order_total_with_constraints.assertion.1]            line 115  assertion amount > 0
+System.Management.Automation.RemoteException
+** 0 of 4 properties failed, 4 passed
+System.Management.Automation.RemoteException
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_order_total_unconstrained ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.888s
+GOTO program processing time: 0.008s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.002s (29 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 18 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (11 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.043s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/baseline_model.c line 126 column 5 function verify_order_total_unconstrained thread 0
+----------------------------------------------------
+  delivery_fee = 6917529027641081857 (01100000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+System.Management.Automation.RemoteException
+State 2 file analyze/ESBMC/baseline_model.c line 127 column 5 function verify_order_total_unconstrained thread 0
+----------------------------------------------------
+  price = 32768 (00000000 00000000 00000000 00000000 00000000 00000000 10000000 00000000)
+System.Management.Automation.RemoteException
+State 3 file analyze/ESBMC/baseline_model.c line 128 column 5 function verify_order_total_unconstrained thread 0
+----------------------------------------------------
+  qty = 4573968371548160 (00000000 00010000 01000000 00000000 00000000 00000000 00000000 00000000)
+System.Management.Automation.RemoteException
+State 5 file analyze/ESBMC/baseline_model.c line 131 column 5 function verify_order_total_unconstrained thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/baseline_model.c line 131 column 5 function verify_order_total_unconstrained
+  arithmetic overflow on mul
+  CWE: CWE-190, CWE-191
+  !overflow("*", price, qty)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_order_total_unconstrained
+  FAILED       [verify_order_total_unconstrained.arithmetic-overflow.1]  line 131  arithmetic overflow on add
+  FAILED       [verify_order_total_unconstrained.arithmetic-overflow.2]  line 131  arithmetic overflow on mul
+  FAILED       [verify_order_total_unconstrained.assertion.1]            line 132  assertion amount > 0
+System.Management.Automation.RemoteException
+** 3 of 3 properties failed
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_exception_resume_ownership ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/baseline_model.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file D:\visualStudio\VC\Tools\MSVC\14.52.37025\include\vcruntime.h line 402 column 1
+Generating GOTO Program
+GOTO program creation time: 0.854s
+GOTO program processing time: 0.007s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.002s (31 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 30 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (1 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.001s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/baseline_model.c line 176 column 5 function verify_exception_resume_ownership thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/baseline_model.c line 176 column 5 function verify_exception_resume_ownership
+  assertion admin2_can_assign
+  admin2_can_assign
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/baseline_model.c, function verify_exception_resume_ownership
+  FAILED       [verify_exception_resume_ownership.assertion.1]  line 176  assertion admin2_can_assign
+System.Management.Automation.RemoteException
+** 1 of 1 properties failed
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows

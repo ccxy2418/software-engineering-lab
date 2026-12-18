@@ -1,0 +1,2 @@
+/api/orders/quote?store_id=1&price_min=100
+{"expected_delivery_fee":200,"items":[{"dish_id":1,"quantity":2,"expected_price":1800}]}

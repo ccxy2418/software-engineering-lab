@@ -1,0 +1,278 @@
+﻿================ verify_injected_memory_leak ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.151s
+GOTO program processing time: 0.011s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.007s (44 assignments)
+Caching time: 0.000s (removed 4 assertions)
+Slicing time: 0.000s (removed 20 assignments)
+Generated 19 VCC(s), 8 remaining after simplification (20 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.009s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/injected_model.c line 20 column 5 function verify_injected_memory_leak thread 0
+----------------------------------------------------
+  abortEarly = 1
+System.Management.Automation.RemoteException
+State 2 file analyze/ESBMC/injected_model.c line 21 column 5 function verify_injected_memory_leak thread 0
+----------------------------------------------------
+  buf = &dynamic_1_array[0]
+System.Management.Automation.RemoteException
+State 10 file analyze/ESBMC/injected_model.c line 31 column 1 function verify_injected_memory_leak thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/injected_model.c line 31 column 1 function verify_injected_memory_leak
+  dereference failure: forgotten memory: dynamic_1_array
+  CWE: CWE-401
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_injected_memory_leak
+  PASSED       [verify_injected_memory_leak.assertion.1]                         line 24  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_injected_memory_leak.null-pointer-dereference.1]          line 24  dereference failure: NULL pointer
+  NOT CHECKED  [verify_injected_memory_leak.heap-array-bounds-violated.1]        line 24  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [verify_injected_memory_leak.invalidated-dynamic-object.1]        line 24  dereference failure: invalidated dynamic object
+  PASSED       [verify_injected_memory_leak.assertion.2]                         line 25  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_injected_memory_leak.null-pointer-dereference.2]          line 25  dereference failure: NULL pointer
+  NOT CHECKED  [verify_injected_memory_leak.heap-array-bounds-violated.2]        line 25  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [verify_injected_memory_leak.invalidated-dynamic-object.2]        line 25  dereference failure: invalidated dynamic object
+  PASSED       [verify_injected_memory_leak.assertion.3]                         line 28  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_injected_memory_leak.null-pointer-dereference.3]          line 28  dereference failure: NULL pointer
+  NOT CHECKED  [verify_injected_memory_leak.heap-array-bounds-violated.3]        line 28  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [verify_injected_memory_leak.invalidated-dynamic-object.3]        line 28  dereference failure: invalidated dynamic object
+  PASSED       [verify_injected_memory_leak.free-non-zero-offset.1]              line 29  Operand of free must have zero pointer offset
+  NOT CHECKED  [verify_injected_memory_leak.invalidated-dynamic-object-freed.1]  line 29  dereference failure: invalidated dynamic object freed
+  FAILED       [verify_injected_memory_leak.memory-leak.1]                       line 31  dereference failure: forgotten memory: dynamic_1_array
+System.Management.Automation.RemoteException
+** 1 of 15 properties failed, 4 passed, 10 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_injected_double_free ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.073s
+GOTO program processing time: 0.009s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.003s (38 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.001s (removed 18 assignments)
+Generated 10 VCC(s), 5 remaining after simplification (19 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.006s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/injected_model.c line 34 column 5 function verify_injected_double_free thread 0
+----------------------------------------------------
+  mode = -2147483648 (10000000 00000000 00000000 00000000)
+System.Management.Automation.RemoteException
+State 2 file analyze/ESBMC/injected_model.c line 35 column 5 function verify_injected_double_free thread 0
+----------------------------------------------------
+  tmp = &dynamic_1_array[0]
+System.Management.Automation.RemoteException
+State 6 file analyze/ESBMC/injected_model.c line 42 column 5 function verify_injected_double_free thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/injected_model.c line 42 column 5 function verify_injected_double_free
+  dereference failure: invalidated dynamic object freed
+  CWE: CWE-415, CWE-416, CWE-590, CWE-761, CWE-825
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_injected_double_free
+  PASSED       [verify_injected_double_free.assertion.1]                         line 38  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_injected_double_free.null-pointer-dereference.1]          line 38  dereference failure: NULL pointer
+  NOT CHECKED  [verify_injected_double_free.heap-array-bounds-violated.1]        line 38  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [verify_injected_double_free.invalidated-dynamic-object.1]        line 38  dereference failure: invalidated dynamic object
+  PASSED       [verify_injected_double_free.free-non-zero-offset.1]              line 40  Operand of free must have zero pointer offset
+  NOT CHECKED  [verify_injected_double_free.invalidated-dynamic-object-freed.1]  line 40  dereference failure: invalidated dynamic object freed
+  PASSED       [verify_injected_double_free.free-non-zero-offset.2]              line 42  Operand of free must have zero pointer offset
+  FAILED       [verify_injected_double_free.invalidated-dynamic-object-freed.2]  line 42  dereference failure: invalidated dynamic object freed
+  NOT CHECKED  [verify_injected_double_free.memory-leak.1]                       line 43  dereference failure: forgotten memory: dynamic_1_array
+System.Management.Automation.RemoteException
+** 1 of 9 properties failed, 3 passed, 5 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_injected_null_deref ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.952s
+GOTO program processing time: 0.009s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.002s (31 assignments)
+Caching time: 0.000s (removed 2 assertions)
+Slicing time: 0.000s (removed 20 assignments)
+Generated 10 VCC(s), 4 remaining after simplification (9 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.010s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/injected_model.c line 46 column 5 function verify_injected_null_deref thread 0
+----------------------------------------------------
+  hasDescription = 0
+System.Management.Automation.RemoteException
+State 2 file analyze/ESBMC/injected_model.c line 47 column 5 function verify_injected_null_deref thread 0
+----------------------------------------------------
+  forceInspect = 1
+System.Management.Automation.RemoteException
+State 4 file analyze/ESBMC/injected_model.c line 54 column 9 function verify_injected_null_deref thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/injected_model.c line 54 column 9 function verify_injected_null_deref
+  dereference failure: NULL pointer
+  CWE: CWE-476
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_injected_null_deref
+  PASSED       [verify_injected_null_deref.object-out-of-bounds.1]      line 54  dereference failure: Access to object out of bounds
+  PASSED       [verify_injected_null_deref.assertion.1]                 line 54  dereference failure: Incorrect alignment when accessing data object
+  FAILED       [verify_injected_null_deref.null-pointer-dereference.1]  line 54  dereference failure: NULL pointer
+  PASSED       [verify_injected_null_deref.object-out-of-bounds.2]      line 56  dereference failure: Access to object out of bounds
+  PASSED       [verify_injected_null_deref.assertion.2]                 line 56  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [verify_injected_null_deref.null-pointer-dereference.2]  line 56  dereference failure: NULL pointer
+System.Management.Automation.RemoteException
+** 1 of 6 properties failed, 4 passed, 1 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_injected_oob_read ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.994s
+GOTO program processing time: 0.011s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.002s (24 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 18 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (6 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.003s
+Building error trace
+System.Management.Automation.RemoteException
+[Counterexample]
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+State 1 file analyze/ESBMC/injected_model.c line 60 column 5 function verify_injected_oob_read thread 0
+----------------------------------------------------
+  tierIndex = 4 (00000000 00000000 00000000 00000100)
+System.Management.Automation.RemoteException
+State 3 file analyze/ESBMC/injected_model.c line 64 column 5 function verify_injected_oob_read thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/injected_model.c line 64 column 5 function verify_injected_oob_read
+  array bounds violated: array `tiers' upper bound
+  CWE: CWE-121, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787
+  (signed long long int)tierIndex < 4
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_injected_oob_read
+  NOT CHECKED  [verify_injected_oob_read.arithmetic-overflow.1]    line 63  arithmetic overflow on neg
+  NOT CHECKED  [verify_injected_oob_read.array-bounds-violated.1]  line 64  array bounds violated: array `tiers' lower bound
+  FAILED       [verify_injected_oob_read.array-bounds-violated.2]  line 64  array bounds violated: array `tiers' upper bound
+System.Management.Automation.RemoteException
+** 1 of 3 properties failed, 2 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+System.Management.Automation.RemoteException
+VERIFICATION FAILED
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_safe_tautology_guard ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 1.028s
+GOTO program processing time: 0.010s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.001s (28 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.000s (removed 20 assignments)
+Generated 5 VCC(s), 2 remaining after simplification (7 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.003s
+BMC program time: 0.012s
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_safe_tautology_guard
+  PASSED       [verify_safe_tautology_guard.object-out-of-bounds.1]      line 75  dereference failure: Access to object out of bounds
+  PASSED       [verify_safe_tautology_guard.assertion.1]                 line 75  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verify_safe_tautology_guard.null-pointer-dereference.1]  line 75  dereference failure: NULL pointer
+System.Management.Automation.RemoteException
+** 0 of 3 properties failed, 3 passed
+System.Management.Automation.RemoteException
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 windows
+================ verify_safe_correlated_guard ================
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/injected_model.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.973s
+GOTO program processing time: 0.012s
+Field-sensitive SSA splits 3 struct object(s)
+Starting Bounded Model Checking
+Symex completed in: 0.002s (29 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.000s (removed 21 assignments)
+Generated 5 VCC(s), 2 remaining after simplification (7 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.005s
+BMC program time: 0.015s
+System.Management.Automation.RemoteException
+** Results:
+analyze/ESBMC/injected_model.c, function verify_safe_correlated_guard
+  PASSED       [verify_safe_correlated_guard.object-out-of-bounds.1]      line 87  dereference failure: Access to object out of bounds
+  PASSED       [verify_safe_correlated_guard.assertion.1]                 line 87  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [verify_safe_correlated_guard.null-pointer-dereference.1]  line 87  dereference failure: NULL pointer
+System.Management.Automation.RemoteException
+** 0 of 3 properties failed, 3 passed
+System.Management.Automation.RemoteException
+VERIFICATION SUCCESSFUL
+ESBMC version 8.9.0 64-bit x86_64 windows

@@ -1,0 +1,66 @@
+﻿Running main() from vendor/googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 3 tests from ValidatorIntegerTest
+[ RUN      ] ValidatorIntegerTest.ValidBoundariesAndTypicalValues
+[       OK ] ValidatorIntegerTest.ValidBoundariesAndTypicalValues (0 ms)
+[ RUN      ] ValidatorIntegerTest.RejectsMissingNonObjectAndWrongTypes
+[       OK ] ValidatorIntegerTest.RejectsMissingNonObjectAndWrongTypes (0 ms)
+[ RUN      ] ValidatorIntegerTest.RejectsOutOfRangeAndUnsignedOverflow
+[       OK ] ValidatorIntegerTest.RejectsOutOfRangeAndUnsignedOverflow (0 ms)
+[----------] 3 tests from ValidatorIntegerTest (0 ms total)
+
+[----------] 2 tests from ValidatorStringFieldTest
+[ RUN      ] ValidatorStringFieldTest.ValidNormalAndMaxLength
+[       OK ] ValidatorStringFieldTest.ValidNormalAndMaxLength (0 ms)
+[ RUN      ] ValidatorStringFieldTest.RejectsInvalidTypeEmptyBlankTooLongAndNulByte
+[       OK ] ValidatorStringFieldTest.RejectsInvalidTypeEmptyBlankTooLongAndNulByte (0 ms)
+[----------] 2 tests from ValidatorStringFieldTest (0 ms total)
+
+[----------] 1 test from ValidatorFlagTest
+[ RUN      ] ValidatorFlagTest.HandlesMissingFallbackTrueFalseAndTypeError
+[       OK ] ValidatorFlagTest.HandlesMissingFallbackTrueFalseAndTypeError (0 ms)
+[----------] 1 test from ValidatorFlagTest (0 ms total)
+
+[----------] 2 tests from ValidatorParseIdTest
+[ RUN      ] ValidatorParseIdTest.ValidPositiveBoundaries
+[       OK ] ValidatorParseIdTest.ValidPositiveBoundaries (0 ms)
+[ RUN      ] ValidatorParseIdTest.RejectsZeroEmptyNonDigitAndOverflowLength
+[       OK ] ValidatorParseIdTest.RejectsZeroEmptyNonDigitAndOverflowLength (0 ms)
+[----------] 2 tests from ValidatorParseIdTest (0 ms total)
+
+[----------] 2 tests from ValidatorQueryParamsTest
+[ RUN      ] ValidatorQueryParamsTest.ParsesMixedNumericAndTextParameters
+[       OK ] ValidatorQueryParamsTest.ParsesMixedNumericAndTextParameters (0 ms)
+[ RUN      ] ValidatorQueryParamsTest.RejectsDuplicateAndMalformedNumericParameters
+[       OK ] ValidatorQueryParamsTest.RejectsDuplicateAndMalformedNumericParameters (0 ms)
+[----------] 2 tests from ValidatorQueryParamsTest (0 ms total)
+
+[----------] 11 tests from OrderQuoteUnitTest
+[ RUN      ] OrderQuoteUnitTest.ValidSingleAndMultipleItemsCalculation
+[       OK ] OrderQuoteUnitTest.ValidSingleAndMultipleItemsCalculation (0 ms)
+[ RUN      ] OrderQuoteUnitTest.ValidZeroDeliveryFeeAndExactStockBoundary
+[       OK ] OrderQuoteUnitTest.ValidZeroDeliveryFeeAndExactStockBoundary (0 ms)
+[ RUN      ] OrderQuoteUnitTest.ValidMax100DistinctItemsBoundary
+[       OK ] OrderQuoteUnitTest.ValidMax100DistinctItemsBoundary (17 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsStoreClosed
+[       OK ] OrderQuoteUnitTest.RejectsStoreClosed (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsInvalidItemsEmptyMissingOrOver100
+[       OK ] OrderQuoteUnitTest.RejectsInvalidItemsEmptyMissingOrOver100 (5 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsDeliveryFeeMismatch
+[       OK ] OrderQuoteUnitTest.RejectsDeliveryFeeMismatch (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsDuplicateDishEntry
+[       OK ] OrderQuoteUnitTest.RejectsDuplicateDishEntry (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsCrossStoreDish
+[       OK ] OrderQuoteUnitTest.RejectsCrossStoreDish (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsOffSaleAndInsufficientStock
+[       OK ] OrderQuoteUnitTest.RejectsOffSaleAndInsufficientStock (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsDishPriceChangedAndNonExistentDish
+[       OK ] OrderQuoteUnitTest.RejectsDishPriceChangedAndNonExistentDish (0 ms)
+[ RUN      ] OrderQuoteUnitTest.RejectsInvalidQuantityBoundaries
+[       OK ] OrderQuoteUnitTest.RejectsInvalidQuantityBoundaries (0 ms)
+[----------] 11 tests from OrderQuoteUnitTest (25 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (26 ms total)
+[  PASSED  ] 21 tests.

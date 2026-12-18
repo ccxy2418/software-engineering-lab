@@ -1,0 +1,2 @@
+/api/orders/123/pay
+{}

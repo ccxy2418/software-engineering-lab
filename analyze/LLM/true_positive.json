@@ -1,0 +1,30 @@
+{
+    "1": {
+        "CWE": "CWE-401",
+        "name": "SQLiteHandleLeakOnConstructorException",
+        "File": "backend/src/db.cpp",
+        "Line": "20",
+        "At": "exec(\"PRAGMA foreign_keys=ON\");"
+    },
+    "2": {
+        "CWE": "CWE-476",
+        "name": "NullPointerDereferenceInInspectOrderSummary",
+        "File": "backend/src/service.cpp",
+        "Line": "773",
+        "At": "return notePtr->size();"
+    },
+    "3": {
+        "CWE": "CWE-20",
+        "name": "UncaughtStollOutOfRangeOnUnboundedPathId",
+        "File": "backend/src/service.cpp",
+        "Line": "519",
+        "At": "auto id = std::stoll(match[2]);"
+    },
+    "4": {
+        "CWE": "CWE-372",
+        "name": "StaleExceptionAdminAfterResume",
+        "File": "backend/src/service.cpp",
+        "Line": "698",
+        "At": "db.exec(\"UPDATE businesses SET state=previous_state WHERE id=?\", {id});"
+    }
+}

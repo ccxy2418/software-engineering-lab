@@ -1,0 +1,36 @@
+﻿=== COMBINED COVERAGE (Unit + Integration + E2E) ===
+--- validator.cpp ---
+File 'src/validator.cpp'
+Lines executed:95.89% of 73
+Branches executed:80.69% of 404
+Taken at least once:55.45% of 404
+Calls executed:87.01% of 331
+Creating 'validator.cpp.gcov'
+--- crypto.cpp ---
+File 'src/crypto.cpp'
+Lines executed:78.72% of 47
+Branches executed:77.78% of 54
+Taken at least once:44.44% of 54
+Calls executed:50.00% of 50
+Creating 'crypto.cpp.gcov'
+--- db.cpp ---
+File 'src/db.cpp'
+Lines executed:90.72% of 97
+Branches executed:82.81% of 256
+Taken at least once:48.44% of 256
+Calls executed:69.67% of 244
+Creating 'db.cpp.gcov'
+--- order_ops.cpp ---
+File 'src/order_ops.cpp'
+Lines executed:98.90% of 91
+Branches executed:78.88% of 644
+Taken at least once:46.12% of 644
+Calls executed:75.19% of 516
+Creating 'order_ops.cpp.gcov'
+--- service.cpp ---
+File 'src/service.cpp'
+Lines executed:78.27% of 474
+Branches executed:63.65% of 3730
+Taken at least once:37.67% of 3730
+Calls executed:58.48% of 2678
+Creating 'service.cpp.gcov'

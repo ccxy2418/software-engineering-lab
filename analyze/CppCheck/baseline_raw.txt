@@ -1,0 +1,17 @@
+Command:
+D:\programing\cppcheck\cppcheck.exe --enable=all --inconclusive --check-level=exhaustive --max-configs=1 --std=c++17 --platform=win64 --library=std,windows,sqlite3 -I backend/src -I backend/vendor -I backend/vendor/sqlite-amalgamation-3490100 --suppress=missingIncludeSystem --suppress="*:*vendor*" --template="{file}:{line}: [{severity}:{id}] (CWE-{cwe}) {message}" backend/src/db.hpp backend/src/db.cpp backend/src/service.hpp backend/src/service.cpp backend/src/main.cpp
+
+Output:
+Checking backend\src\db.hpp ...
+1/5 files checked 2% done
+Checking backend\src\db.cpp ...
+2/5 files checked 19% done
+Checking backend\src\service.hpp ...
+3/5 files checked 20% done
+Checking backend\src\service.cpp ...
+backend\src\service.cpp:223: [style:funcArgNamesDifferent] (CWE-628) Function 'route' argument 2 names different: declaration 'user' definition 'u'.
+backend\src\service.cpp:224: [style:funcArgNamesDifferent] (CWE-628) Function 'route' argument 5 names different: declaration 'body' definition 'p'.
+4/5 files checked 88% done
+Checking backend\src\main.cpp ...
+5/5 files checked 100% done
+nofile:0: [information:checkersReport] (CWE-0) Active checkers: 187/189 (use --checkers-report=<filename> to see details)

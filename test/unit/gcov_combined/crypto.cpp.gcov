@@ -1,0 +1,209 @@
+        -:    0:Source:src/crypto.cpp
+        -:    0:Graph:build/crypto.gcno
+        -:    0:Data:build/crypto.gcda
+        -:    0:Runs:3
+        -:    1:#include "crypto.hpp"
+        -:    2:#include <chrono>
+        -:    3:#include <stdexcept>
+        -:    4:
+        -:    5:#ifdef _WIN32
+        -:    6:#include <windows.h>
+        -:    7:#include <bcrypt.h>
+        -:    8:#else
+        -:    9:#include <openssl/evp.h>
+        -:   10:#include <openssl/rand.h>
+        -:   11:#include <openssl/sha.h>
+        -:   12:#endif
+        -:   13:
+        -:   14:namespace campus {
+function _ZN6campus3hexB5cxx11EPKhy called 315 returned 100% blocks executed 91%
+      315:   15:std::string hex(const unsigned char *bytes, size_t n) {
+        -:   16:    static constexpr char digits[] = "0123456789abcdef";
+      315:   17:    std::string result;
+call    0 returned 315
+      315:   18:    result.reserve(n * 2);
+call    0 returned 315
+branch  1 taken 315 (fallthrough)
+branch  2 taken 0 (throw)
+    10395:   19:    for (size_t i = 0; i < n; ++i) {
+branch  0 taken 10080
+branch  1 taken 315 (fallthrough)
+    10080:   20:        result += digits[bytes[i] >> 4];
+call    0 returned 10080
+branch  1 taken 10080 (fallthrough)
+branch  2 taken 0 (throw)
+    10080:   21:        result += digits[bytes[i] & 15];
+call    0 returned 10080
+branch  1 taken 10080 (fallthrough)
+branch  2 taken 0 (throw)
+        -:   22:    }
+      315:   23:    return result;
+    =====:   24:}
+call    0 never executed
+        -:   25:
+function _ZN6campus11randomTokenB5cxx11Ev called 51 returned 100% blocks executed 58%
+       51:   26:std::string randomToken() {
+        -:   27:    unsigned char bytes[32];
+        -:   28:#ifdef _WIN32
+       51:   29:    if (BCryptGenRandom(nullptr, bytes, sizeof(bytes), BCRYPT_USE_SYSTEM_PREFERRED_RNG) < 0)
+call    0 returned 51
+branch  1 taken 51 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 0 (fallthrough)
+branch  4 taken 51
+    #####:   30:        throw std::runtime_error("Secure random generation failed");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+        -:   31:#else
+        -:   32:    if (RAND_bytes(bytes, static_cast<int>(sizeof(bytes))) != 1)
+        -:   33:        throw std::runtime_error("Secure random generation failed");
+        -:   34:#endif
+      102:   35:    return hex(bytes, sizeof(bytes));
+call    0 returned 51
+branch  1 taken 51 (fallthrough)
+branch  2 taken 0 (throw)
+        -:   36:}
+        -:   37:
+function _ZN6campus12passwordHashERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_ called 46 returned 100% blocks executed 58%
+       46:   38:std::string passwordHash(const std::string &password, const std::string &salt) {
+        -:   39:    unsigned char digest[32];
+        -:   40:#ifdef _WIN32
+       46:   41:    BCRYPT_ALG_HANDLE algorithm = nullptr;
+       46:   42:    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr,
+call    0 returned 46
+branch  1 taken 46 (fallthrough)
+branch  2 taken 0 (throw)
+       46:   43:                                    BCRYPT_ALG_HANDLE_HMAC_FLAG) < 0)
+branch  0 taken 0 (fallthrough)
+branch  1 taken 46
+    #####:   44:        throw std::runtime_error("Password algorithm unavailable");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+       46:   45:    auto result = BCryptDeriveKeyPBKDF2(
+call    0 returned 46
+branch  1 taken 46 (fallthrough)
+branch  2 taken 0 (throw)
+       46:   46:        algorithm, reinterpret_cast<PUCHAR>(const_cast<char *>(password.data())),
+call    0 returned 46
+       46:   47:        static_cast<ULONG>(password.size()),
+call    0 returned 46
+       46:   48:        reinterpret_cast<PUCHAR>(const_cast<char *>(salt.data())), static_cast<ULONG>(salt.size()),
+call    0 returned 46
+call    1 returned 46
+        -:   49:        600000, digest, sizeof(digest), 0);
+       46:   50:    BCryptCloseAlgorithmProvider(algorithm, 0);
+call    0 returned 46
+branch  1 taken 46 (fallthrough)
+branch  2 taken 0 (throw)
+       46:   51:    if (result < 0)
+branch  0 taken 0 (fallthrough)
+branch  1 taken 46
+    #####:   52:        throw std::runtime_error("Password hashing failed");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+        -:   53:#else
+        -:   54:    if (PKCS5_PBKDF2_HMAC(password.data(), static_cast<int>(password.size()),
+        -:   55:                          reinterpret_cast<const unsigned char *>(salt.data()),
+        -:   56:                          static_cast<int>(salt.size()), 600000, EVP_sha256(),
+        -:   57:                          static_cast<int>(sizeof(digest)), digest) != 1)
+        -:   58:        throw std::runtime_error("Password hashing failed");
+        -:   59:#endif
+       92:   60:    return hex(digest, sizeof(digest));
+call    0 returned 46
+branch  1 taken 46 (fallthrough)
+branch  2 taken 0 (throw)
+        -:   61:}
+        -:   62:
+function _ZN6campus6sha256ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 218 returned 100% blocks executed 55%
+      218:   63:std::string sha256(const std::string &value) {
+        -:   64:    unsigned char digest[32];
+        -:   65:#ifdef _WIN32
+      218:   66:    BCRYPT_ALG_HANDLE algorithm = nullptr;
+      218:   67:    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) < 0)
+call    0 returned 218
+branch  1 taken 218 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 0 (fallthrough)
+branch  4 taken 218
+    #####:   68:        throw std::runtime_error("SHA256 unavailable");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+      218:   69:    auto result = BCryptHash(algorithm, nullptr, 0,
+call    0 returned 218
+branch  1 taken 218 (fallthrough)
+branch  2 taken 0 (throw)
+      218:   70:                             reinterpret_cast<PUCHAR>(const_cast<char *>(value.data())),
+call    0 returned 218
+      218:   71:                             static_cast<ULONG>(value.size()), digest, sizeof(digest));
+call    0 returned 218
+      218:   72:    BCryptCloseAlgorithmProvider(algorithm, 0);
+call    0 returned 218
+branch  1 taken 218 (fallthrough)
+branch  2 taken 0 (throw)
+      218:   73:    if (result < 0)
+branch  0 taken 0 (fallthrough)
+branch  1 taken 218
+    #####:   74:        throw std::runtime_error("SHA256 failed");
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed (throw)
+call    4 never executed
+call    5 never executed
+        -:   75:#else
+        -:   76:    SHA256(reinterpret_cast<const unsigned char *>(value.data()), value.size(), digest);
+        -:   77:#endif
+      436:   78:    return hex(digest, sizeof(digest));
+call    0 returned 218
+branch  1 taken 218 (fallthrough)
+branch  2 taken 0 (throw)
+        -:   79:}
+        -:   80:
+function _ZN6campus13constantEqualERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_ called 15 returned 100% blocks executed 100%
+       15:   81:bool constantEqual(const std::string &a, const std::string &b) {
+       15:   82:    if (a.size() != b.size())
+call    0 returned 15
+call    1 returned 15
+branch  2 taken 1 (fallthrough)
+branch  3 taken 14
+        1:   83:        return false;
+       14:   84:    unsigned char difference = 0;
+      910:   85:    for (size_t i = 0; i < a.size(); ++i)
+call    0 returned 910
+branch  1 taken 896
+branch  2 taken 14 (fallthrough)
+      896:   86:        difference |= static_cast<unsigned char>(a[i]) ^ static_cast<unsigned char>(b[i]);
+call    0 returned 896
+call    1 returned 896
+       14:   87:    return difference == 0;
+        -:   88:}
+        -:   89:
+function _ZN6campus8unixTimeEv called 0 returned 0% blocks executed 0%
+    #####:   90:long long unixTime() {
+    #####:   91:    return std::chrono::duration_cast<std::chrono::seconds>(
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed (throw)
+    #####:   92:               std::chrono::system_clock::now().time_since_epoch())
+call    0 never executed
+call    1 never executed
+    #####:   93:        .count();
+call    0 never executed
+        -:   94:}
+        -:   95:} // namespace campus

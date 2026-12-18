@@ -1,4 +1,5 @@
 #pragma once
+#include "crypto.hpp"
 #include "json.hpp"
 #include "sqlite3.h"
 #include <stdexcept>
@@ -33,6 +34,8 @@ class Transaction {
 
   public:
     explicit Transaction(Db &db) : db_(db) { db_.exec("BEGIN IMMEDIATE"); }
+    Transaction(const Transaction &) = delete;
+    Transaction &operator=(const Transaction &) = delete;
     void commit() {
         db_.exec("COMMIT");
         committed_ = true;
@@ -46,10 +49,5 @@ class Transaction {
         }
     }
 };
-std::string randomToken();
-std::string sha256(const std::string &value);
-std::string passwordHash(const std::string &password, const std::string &salt);
-bool constantEqual(const std::string &a, const std::string &b);
-long long unixTime();
 void initialize(const std::string &path, bool seed);
-}
+} // namespace campus

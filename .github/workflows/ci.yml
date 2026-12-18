@@ -1,0 +1,38 @@
+# 工作流名称
+name: Campus Delivery C++ Backend CI
+
+# 触发工作流的事件：当代码推送到 main 分支或向 main 分支发起 Pull Request 时自动运行
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# 工作流包含的任务 (jobs)
+jobs:
+  build-and-test:
+    # 运行环境：Ubuntu Linux 最新稳定版
+    runs-on: ubuntu-latest
+
+    steps:
+      # 第一步：检出仓库代码
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 第二步：安装 C++ 编译工具链与 OpenSSL 开发库（Linux 端密码哈希/随机令牌后端依赖）
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libssl-dev
+
+      # 第三步：使用 CMake 配置构建（含 campus_core、campus_server 及全部 GTest/业务测试目标）
+      - name: Configure CMake
+        run: cmake -S backend -B backend/build -DCMAKE_BUILD_TYPE=Release
+
+      # 第四步：并行编译服务端与测试套件
+      - name: Build backend and test suites
+        run: cmake --build backend/build --parallel
+
+      # 第五步：自动执行全部单元测试（GTest）、5模块集成测试（GTest）及端到端业务回归测试
+      - name: Run all unit and integration tests
+        run: ctest --test-dir backend/build --output-on-failure --verbose

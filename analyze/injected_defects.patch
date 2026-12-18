@@ -1,0 +1,92 @@
+﻿diff --git a/backend/src/db.cpp b/backend/src/db.cpp
+index 2e0c2dd..b7b67bf 100644
+--- a/backend/src/db.cpp
++++ b/backend/src/db.cpp
+@@ -2,6 +2,7 @@
+ #include <windows.h>
+ #include <bcrypt.h>
+ #include <chrono>
++#include <cstdlib>
+ #include <memory>
+ 
+ namespace campus {
+@@ -156,4 +157,28 @@ void initialize(const std::string &path, bool seed) {
+     }
+     tx.commit();
+ }
++
++std::string formatDbDiagnostic(const std::string &tag, bool abortEarly) {
++    char *buf = static_cast<char *>(std::malloc(256));
++    if (!buf)
++        return "";
++    buf[0] = tag.empty() ? 'X' : tag[0];
++    buf[1] = '\0';
++    if (abortEarly)
++        return "";
++    std::string out(buf);
++    std::free(buf);
++    return out;
++}
++
++void resetDbScratchBuffer(int mode) {
++    char *tmp = static_cast<char *>(std::malloc(64));
++    if (!tmp)
++        return;
++    tmp[0] = 'A';
++    if (mode < 0) {
++        std::free(tmp);
++    }
++    std::free(tmp);
++}
+ }
+diff --git a/backend/src/service.cpp b/backend/src/service.cpp
+index 066d938..67fdbd2 100644
+--- a/backend/src/service.cpp
++++ b/backend/src/service.cpp
+@@ -761,4 +761,46 @@ void Service::maintenance() {
+     db.exec("DELETE FROM sessions WHERE expires_at<=?", {now});
+     tx.commit();
+ }
++
++size_t inspectOrderSummaryLength(const Json &b, bool forceInspect) {
++    const std::string *notePtr = nullptr;
++    std::string cached;
++    if (b.contains("description") && b["description"].is_string()) {
++        cached = b["description"].get<std::string>();
++        notePtr = &cached;
++    }
++    if (forceInspect) {
++        return notePtr->size();
++    }
++    return notePtr ? notePtr->size() : 0;
++}
++
++int classifyFeeTier(int tierIndex) {
++    int tiers[4] = {0, 200, 500, 1000};
++    if (tierIndex < 0 || tierIndex > 4)
++        return -1;
++    return tiers[tierIndex];
++}
++
++int computeSafeFallbackFee(int seed) {
++    int defaultFee = 200;
++    int *feePtr = nullptr;
++    int bit = seed & 1;
++    if (bit == 0 || bit == 1) {
++        feePtr = &defaultFee;
++    }
++    return *feePtr;
++}
++
++int computeCorrelatedFee(int active, int baseFee) {
++    int adjusted = baseFee;
++    int *ptr = nullptr;
++    if (active > 0) {
++        ptr = &adjusted;
++    }
++    if (active > 0) {
++        return *ptr;
++    }
++    return 0;
++}
+ }

@@ -1,0 +1,27 @@
+﻿Checking backend\src\db.hpp ...
+1/5 files checked 2% done
+Checking backend\src\db.cpp ...
+backend\src\db.cpp:168: [error:memleak] (CWE-401) Memory leak: buf
+backend\src\db.cpp:182: [error:doubleFree] (CWE-415) Memory pointed to by 'tmp' is freed twice.
+2/5 files checked 20% done
+Checking backend\src\service.hpp ...
+3/5 files checked 21% done
+Checking backend\src\service.cpp ...
+backend\src\service.cpp:782: [warning:arrayIndexOutOfBoundsCond] (CWE-788) Either the condition 'tierIndex>4' is redundant or the array 'tiers[4]' is accessed at index 4, which is out of bounds.
+backend\src\service.cpp:801: [style:duplicateCondition] (CWE-398) The if condition is the same as the previous if condition
+backend\src\service.cpp:792: [warning:nullPointer] (CWE-476) Possible null pointer dereference: feePtr
+backend\src\service.cpp:223: [style:funcArgNamesDifferent] (CWE-628) Function 'route' argument 2 names different: declaration 'user' definition 'u'.
+backend\src\service.cpp:224: [style:funcArgNamesDifferent] (CWE-628) Function 'route' argument 5 names different: declaration 'body' definition 'p'.
+backend\src\service.cpp:779: [style:constVariable] (CWE-398) Variable 'tiers' can be declared as const array
+backend\src\service.cpp:787: [style:constVariablePointer] (CWE-398) Variable 'feePtr' can be declared as pointer to const
+backend\src\service.cpp:797: [style:constVariablePointer] (CWE-398) Variable 'ptr' can be declared as pointer to const
+4/5 files checked 89% done
+Checking backend\src\main.cpp ...
+5/5 files checked 100% done
+backend\src\db.cpp:161: [style:unusedFunction] (CWE-561) The function 'formatDbDiagnostic' is never used.
+backend\src\db.cpp:174: [style:unusedFunction] (CWE-561) The function 'resetDbScratchBuffer' is never used.
+backend\src\service.cpp:765: [style:unusedFunction] (CWE-561) The function 'inspectOrderSummaryLength' is never used.
+backend\src\service.cpp:778: [style:unusedFunction] (CWE-561) The function 'classifyFeeTier' is never used.
+backend\src\service.cpp:785: [style:unusedFunction] (CWE-561) The function 'computeSafeFallbackFee' is never used.
+backend\src\service.cpp:795: [style:unusedFunction] (CWE-561) The function 'computeCorrelatedFee' is never used.
+nofile:0: [information:checkersReport] (CWE-0) Active checkers: 187/189 (use --checkers-report=<filename> to see details)

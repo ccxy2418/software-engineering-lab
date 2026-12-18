@@ -1,0 +1,7 @@
+﻿=== PURE UNIT-TEST COVERAGE (campus_unit_tests.exe only) ===
+File 'src/validator.cpp'
+Lines executed:95.89% of 73
+Branches executed:80.69% of 404
+Taken at least once:55.45% of 404
+Calls executed:87.01% of 331
+Creating 'validator.cpp.gcov'

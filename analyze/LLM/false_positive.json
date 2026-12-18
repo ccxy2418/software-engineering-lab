@@ -1,0 +1,9 @@
+{
+    "1": {
+        "CWE": "CWE-840",
+        "name": "CourierPickupBypassOfPendingCancel",
+        "File": "backend/src/service.cpp",
+        "Line": "642",
+        "At": "db.exec(\"UPDATE businesses SET state='delivering',cancel_pending=0 WHERE id=?\", {id});"
+    }
+}

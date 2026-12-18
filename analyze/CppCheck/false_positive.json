@@ -1,0 +1,9 @@
+{
+    "1": {
+        "CWE": "CWE-476",
+        "name": "nullPointer",
+        "File": "backend/src/service.cpp",
+        "Line": "792",
+        "At": "return *feePtr;"
+    }
+}

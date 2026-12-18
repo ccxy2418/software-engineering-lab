@@ -1,14 +1,19 @@
 #include "httplib.h"
 #include "service.hpp"
+#include "validator.hpp"
 #include <atomic>
 #include <chrono>
 #include <csignal>
 #include <iostream>
-#include <regex>
-#include <set>
+#include <memory>
 #include <thread>
+#include <utility>
+#include <vector>
+
+#ifdef _WIN32
 #include <windows.h>
 #include <shellapi.h>
+#endif
 
 namespace {
 
@@ -16,38 +21,58 @@ volatile std::sig_atomic_t stopping = 0;
 
 void signalHandler(int) { stopping = 1; }
 
+#ifdef _WIN32
+std::vector<std::string> readCommandLineArgs() {
+    // Narrow Windows argv uses the active ANSI codepage, while SQLite expects UTF-8.
+    // Read UTF-16 arguments explicitly so Chinese database paths work correctly.
+    int argc = 0;
+    LPWSTR *rawWide = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (!rawWide)
+        throw std::runtime_error("Cannot read command line");
+    std::unique_ptr<LPWSTR, decltype(&LocalFree)> wide(rawWide, LocalFree);
+    std::vector<std::string> argv;
+    argv.reserve(static_cast<size_t>(argc));
+    for (int i = 0; i < argc; ++i) {
+        int size = WideCharToMultiByte(CP_UTF8, 0, wide.get()[i], -1, nullptr, 0, nullptr, nullptr);
+        if (size <= 0)
+            throw std::runtime_error("Invalid UTF-16 command line argument");
+        std::string value(static_cast<size_t>(size), '\0');
+        int written = WideCharToMultiByte(CP_UTF8, 0, wide.get()[i], -1, value.data(), size,
+                                          nullptr, nullptr);
+        if (written <= 0)
+            throw std::runtime_error("Failed to convert command line argument to UTF-8");
+        value.pop_back();
+        argv.push_back(std::move(value));
+    }
+    return argv;
 }
+#endif
 
-int main() {
+} // namespace
+
+int main(int argc, char **rawArgv) {
     try {
-        // Narrow Windows argv uses the active ANSI codepage, while SQLite expects UTF-8.
-        // Read UTF-16 arguments explicitly so Chinese database paths work correctly.
-        int argc = 0;
-        auto wide = CommandLineToArgvW(GetCommandLineW(), &argc);
-        if (!wide)
-            throw std::runtime_error("Cannot read command line");
-        std::vector<std::string> argv;
-        for (int i = 0; i < argc; ++i) {
-            int size = WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, nullptr, 0, nullptr, nullptr);
-            std::string value(static_cast<size_t>(size), '\0');
-            WideCharToMultiByte(CP_UTF8, 0, wide[i], -1, value.data(), size, nullptr, nullptr);
-            value.pop_back();
-            argv.push_back(std::move(value));
-        }
-        LocalFree(wide);
+#ifdef _WIN32
+        (void)argc;
+        (void)rawArgv;
+        std::vector<std::string> argv = readCommandLineArgs();
+#else
+        std::vector<std::string> argv(rawArgv, rawArgv + argc);
+#endif
+        int argCount = static_cast<int>(argv.size());
         std::string database = "campus.db", staticRoot;
         int port = 8080;
         bool seed = false;
 
-        for (int i = 1; i < argc; ++i) {
+        for (int i = 1; i < argCount; ++i) {
             std::string arg = argv[i];
-            if (arg == "--db" && i + 1 < argc)
+            if (arg == "--db" && i + 1 < argCount)
                 database = argv[++i];
-            else if (arg == "--port" && i + 1 < argc)
+            else if (arg == "--port" && i + 1 < argCount)
                 port = std::stoi(argv[++i]);
             else if (arg == "--seed")
                 seed = true;
-            else if (arg == "--static" && i + 1 < argc)
+            else if (arg == "--static" && i + 1 < argCount)
                 staticRoot = argv[++i];
             else if (arg == "--help") {
                 std::cout
@@ -80,20 +105,9 @@ int main() {
             try {
                 campus::Json input = campus::Json::object();
                 if (req.method == "GET") {
-                    const std::set<std::string> numeric = {"store_id", "price_min", "price_max",
-                                                           "on_sale",  "open",      "offset",
-                                                           "area_id",  "fee_min",   "fee_max"};
-                    for (const auto &parameter : req.params) {
-                        campus::require(!input.contains(parameter.first), 400,
-                                        "DUPLICATE_PARAMETER", "Duplicate query parameter");
-                        if (numeric.count(parameter.first)) {
-                            campus::require(
-                                std::regex_match(parameter.second, std::regex("[0-9]{1,10}")), 400,
-                                "INVALID_PARAMETER", "Integer query parameter required");
-                            input[parameter.first] = std::stoll(parameter.second);
-                        } else
-                            input[parameter.first] = parameter.second;
-                    }
+                    std::vector<std::pair<std::string, std::string>> params(req.params.begin(),
+                                                                            req.params.end());
+                    input = campus::parseQueryParams(params);
                 } else if (!req.body.empty())
                     input = campus::Json::parse(req.body);
 
