@@ -1,0 +1,13 @@
+# Protocol & domain keywords dictionary for AFL++ fuzzing
+kw_orders="/api/orders/"
+kw_errands="/api/errands/"
+kw_quote="/api/orders/quote"
+kw_pay="/pay"
+kw_fee="expected_delivery_fee"
+kw_items="items"
+kw_dish="dish_id"
+kw_qty="quantity"
+kw_price="expected_price"
+kw_digits="99999999"
+kw_store="store_id="
+kw_pmin="price_min="

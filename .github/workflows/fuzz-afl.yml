@@ -5,6 +5,9 @@ on:
   push:
     branches: [ lab4-afl-fuzz ]
 
+permissions:
+  contents: write
+
 jobs:
   afl-fuzz:
     runs-on: ubuntu-latest
@@ -15,7 +18,7 @@ jobs:
       - name: Install AFL++ and dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y afl++ clang libssl-dev
+          sudo apt-get install -y afl++ clang libssl-dev xxd
 
       - name: Build AFL++ instrumented fuzz target (Pre-fix baseline + ASan)
         env:
@@ -29,20 +32,17 @@ jobs:
             backend/src/crypto.cpp fuzz_work/sqlite3.o \
             -lcrypto -lpthread -ldl -o fuzz_work/fuzz_prefix
 
-      - name: Run AFL++ fuzzing (45 seconds)
+      - name: Run AFL++ fuzzing (40 seconds with dictionary)
         env:
           AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES: 1
           AFL_SKIP_CPUFREQ: 1
           AFL_NO_UI: 1
           ASAN_OPTIONS: "abort_on_error=1:symbolize=0:detect_leaks=0"
         run: |
-          timeout 45s afl-fuzz -i test/fuzz/seeds -o fuzz_work/out -m none -- ./fuzz_work/fuzz_prefix || true
-          echo "=== FUZZER STATS ==="
-          cat fuzz_work/out/default/fuzzer_stats || true
-          echo "=== CRASHES ==="
+          timeout 40s afl-fuzz -i test/fuzz/seeds -o fuzz_work/out -x test/fuzz/dict.txt -m none -- ./fuzz_work/fuzz_prefix || true
           ls -la fuzz_work/out/default/crashes || true
 
-      - name: Reproduce crashes on pre-fix vs fixed target
+      - name: Reproduce crashes on pre-fix vs fixed target and archive results
         run: |
           g++ -std=c++17 -O1 -g -fsanitize=address,undefined -DFUZZ_PREFIX_BASELINE \
             -Ibackend/src -Ibackend/vendor -Ibackend/vendor/sqlite-amalgamation-3490100 \
@@ -54,20 +54,51 @@ jobs:
             test/fuzz/fuzz_route_and_quote.cpp backend/src/validator.cpp backend/src/db.cpp \
             backend/src/crypto.cpp fuzz_work/sqlite3.o \
             -lcrypto -lpthread -ldl -o fuzz_work/repro_fixed
-          for f in fuzz_work/out/default/crashes/id:*; do
-            [ -e "$f" ] || continue
-            echo "--- Crash sample: $f ---"
-            echo "BASE64: $(base64 -w 0 "$f")"
-            xxd "$f" | head -n 6
-            echo "[Pre-fix exit check]"
-            set +e
-            ./fuzz_work/repro_prefix < "$f"
-            echo "Pre-fix exit code: $?"
-            echo "[Fixed exit check]"
-            ./fuzz_work/repro_fixed < "$f"
-            echo "Fixed exit code: $?"
-            set -e
-          done
+
+          mkdir -p test/fuzz/crashes test/fuzz/afl_results
+          rm -f test/fuzz/crashes/id*
+          cp fuzz_work/out/default/fuzzer_stats test/fuzz/afl_results/fuzzer_stats.txt || true
+          cp fuzz_work/out/default/plot_data test/fuzz/afl_results/plot_data.txt || true
+
+          count=0
+          {
+            echo "=== AFL++ Crash Reproduction Report (Linux ubuntu-latest) ==="
+            for f in fuzz_work/out/default/crashes/id:*; do
+              [ -e "$f" ] || continue
+              count=$((count + 1))
+              base=$(basename "$f")
+              # Windows-safe filename (replace ':' with '_')
+              safe_name=$(echo "$base" | tr ':' '_')
+              if [ "$count" -le 5 ]; then
+                cp "$f" "test/fuzz/crashes/$safe_name"
+              fi
+              echo ""
+              echo "--- Crash #$count: $base (saved as $safe_name) ---"
+              xxd "$f" | head -n 8
+              echo "[Pre-fix baseline]"
+              set +e
+              ./fuzz_work/repro_prefix < "$f" 2>&1
+              rc1=$?
+              echo "Pre-fix exit code: $rc1"
+              echo "[Fixed Lab4 version]"
+              ./fuzz_work/repro_fixed < "$f" 2>&1
+              rc2=$?
+              echo "Fixed exit code: $rc2"
+              set -e
+              [ "$count" -ge 5 ] && break
+            done
+            echo ""
+            echo "Total crashes processed: $count"
+          } | tee test/fuzz/afl_results/repro_linux.txt
+
+      - name: Commit AFL++ crash artifacts back to lab4-afl-fuzz branch
+        if: github.ref_name == 'lab4-afl-fuzz'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test/fuzz/crashes test/fuzz/afl_results
+          git diff --cached --quiet || git commit -m "chore(fuzz): archive AFL++ fuzzer_stats and crash samples [skip ci]"
+          git push origin HEAD:lab4-afl-fuzz
 
       - name: Upload AFL++ artifacts
         uses: actions/upload-artifact@v4
