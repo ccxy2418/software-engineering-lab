@@ -1,0 +1,28 @@
+=== AFL++ Crash Reproduction Report (Linux ubuntu-latest) ===
+
+--- Crash #1: id:000000,sig:06,src:000000,time:7609,execs:4251,op:havoc,rep:6 (saved as id_000000,sig_06,src_000000,time_7609,execs_4251,op_havoc,rep_6) ---
+00000000: 2f61 7069 2f6f 7264 6572 732f 3134 3434  /api/orders/1444
+00000010: 3434 3434 3434 3434 3434 3434 3434 3434  4444444444444444
+00000020: 3434 3434 3434 3434 3434 3434 3432 332f  444444444444423/
+00000030: 703f 7934 4534 3464 3434 3415 3434 3233  p?y4E44d444.4423
+00000040: 2f70 6179 0a7b 7d0a                      /pay.{}.
+[Pre-fix baseline]
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  stoll
+Pre-fix exit code: 134
+[Fixed Lab4 version]
+Fixed exit code: 0
+
+--- Crash #2: id:000001,sig:06,src:000000,time:14972,execs:8299,op:havoc,rep:2 (saved as id_000001,sig_06,src_000000,time_14972,execs_8299,op_havoc,rep_2) ---
+00000000: 2f61 7069 2f6f 7264 6572 732f 3132 3333  /api/orders/1233
+00000010: 3333 3333 3333 3333 3333 3333 3333 3333  3333333333333333
+00000020: 3333 3333 3333 3333 3333 3333 3333 2f70  33333333333333/p
+00000030: 6179 0a7b 9d0a                           ay.{..
+[Pre-fix baseline]
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  stoll
+Pre-fix exit code: 134
+[Fixed Lab4 version]
+Fixed exit code: 0
+
+Total crashes processed: 2
